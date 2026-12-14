@@ -14,36 +14,32 @@
     :root {
       --bg-cream: #FAF8F5;
       --bg-card: #FFFFFF;
-      --bg-soft: #F2EEE6;
+      --bg-soft: #F2EAE0;
       --text-main: #2D3748;
       --text-muted: #5C677D;
 
-      --sage: #6AA882;
-      --sage-dark: #4F8A66;
-      --sage-light: #E8F3EE;
+      --sage: #7FB093;
+      --sage-dark: #5B8E70;
+      --sage-light: #EAF4EE;
 
-      --sky: #6BA3BE;
-      --sky-dark: #4E849E;
-      --sky-light: #E7F2F7;
+      --sky: #7BA3C9;
+      --sky-dark: #5881A8;
+      --sky-light: #EAF2FA;
 
-      --ochre: #DF9E58;
-      --ochre-dark: #BF7E38;
-      --ochre-light: #FCF1E3;
+      --ochre: #E3A25B;
+      --ochre-dark: #BE7D38;
+      --ochre-light: #FCF2E6;
 
-      --lavender: #9A8CC6;
-      --lavender-light: #EFEBF8;
+      --amber-soft: #E6A15C;
+      --amber-bg: #FFF7EE;
 
-      --amber-soft: #F3B36B;
-      --amber-bg: #FFF7EC;
-
-      /* Evolutie Tiers */
       --tier-normal: #E5DFD2;
       --tier-silver: #B8C4D0;
       --tier-gold: #E6B84C;
 
-      --shadow-soft: 0 6px 18px rgba(45, 55, 72, 0.06);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
+      --shadow-soft: 0 4px 12px rgba(45, 55, 72, 0.05);
+      --radius-xl: 20px;
+      --radius-lg: 15px;
     }
 
     * {
@@ -57,48 +53,54 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background-color: var(--bg-cream);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
       overscroll-behavior: none;
     }
 
+    /* Hoofdcontainer vult exact 100dvh zonder buitenscroll */
     .app-shell {
       display: flex;
       flex-direction: column;
-      min-height: 100dvh;
-      max-width: 860px;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
-      padding: env(safe-area-inset-top, 12px) 16px env(safe-area-inset-bottom, 18px) 16px;
+      padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)) 12px;
+      overflow: hidden;
     }
 
     /* ==========================================================================
-       2. TOPBALK
+       2. COMPACTE VASTE TOPBALK
        ========================================================================== */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0 12px 0;
+      gap: 6px;
+      padding-bottom: clamp(6px, 1.2dvh, 10px);
+      flex-shrink: 0;
     }
 
     .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       background: var(--bg-card);
-      padding: 10px 16px;
+      padding: 0 12px;
+      height: 44px;
       border-radius: 999px;
       box-shadow: var(--shadow-soft);
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: clamp(0.88rem, 3.4vw, 1rem);
       color: var(--text-main);
       cursor: pointer;
       border: 2px solid #ECE7DC;
-      transition: transform 0.14s ease;
+      transition: transform 0.12s ease;
     }
 
     .brand-pill:active {
@@ -108,31 +110,31 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-width: 50px;
-      height: 50px;
-      padding: 0 14px;
-      border-radius: 16px;
+      gap: 5px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 11px;
+      border-radius: 14px;
       border: 2px solid #E5DFD2;
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 1rem;
+      font-size: clamp(0.84rem, 3.2vw, 0.95rem);
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 3px 0 #E5DFD2;
-      transition: transform 0.12s ease;
+      box-shadow: 0 2px 0 #E5DFD2;
+      transition: transform 0.1s ease;
     }
 
     .icon-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #E5DFD2;
+      box-shadow: none;
     }
 
     .icon-btn.collection-pill {
@@ -142,13 +144,15 @@
     }
 
     /* ==========================================================================
-       3. SCHERMEN
+       3. SCHERMEN (FLEX-KOLOM BINNEN 100DVH)
        ========================================================================== */
     .screen {
       display: none;
       flex: 1;
+      min-height: 0;
       flex-direction: column;
-      animation: gentleFade 0.25s ease-out;
+      overflow: hidden;
+      animation: gentleFade 0.2s ease-out;
     }
 
     .screen.active {
@@ -156,7 +160,7 @@
     }
 
     @keyframes gentleFade {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -168,32 +172,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 68px;
-      height: 68px;
-      border-radius: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
       background: #FFFFFF;
       border: 3px solid var(--tier-normal);
-      font-size: 2.3rem;
+      font-size: 2rem;
       flex-shrink: 0;
-      transition: transform 0.2s ease;
     }
 
     .buddy-avatar.size-sm {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      font-size: 1.85rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      font-size: 1.55rem;
     }
 
     .buddy-avatar.size-lg {
-      width: 126px;
-      height: 126px;
-      border-radius: 34px;
-      font-size: 4.3rem;
-      border-width: 5px;
+      width: clamp(92px, 16dvh, 118px);
+      height: clamp(92px, 16dvh, 118px);
+      border-radius: 28px;
+      font-size: clamp(3.1rem, 5.5dvh, 4rem);
+      border-width: 4px;
     }
 
-    /* Tier stijlen: Normaal, Zilver, Goud, Regenboog */
     .buddy-avatar.tier-1 {
       border-color: var(--tier-normal);
       background: #FFFFFF;
@@ -202,83 +204,82 @@
     .buddy-avatar.tier-2 {
       border-color: var(--tier-silver);
       background: linear-gradient(135deg, #FFFFFF 0%, #EDF2F7 100%);
-      box-shadow: 0 4px 12px rgba(160, 174, 192, 0.35);
+      box-shadow: 0 3px 10px rgba(160, 174, 192, 0.35);
     }
 
     .buddy-avatar.tier-3 {
       border-color: var(--tier-gold);
       background: linear-gradient(135deg, #FFFDF5 0%, #FEF3C7 100%);
-      box-shadow: 0 4px 14px rgba(230, 184, 76, 0.38);
+      box-shadow: 0 3px 12px rgba(230, 184, 76, 0.38);
     }
 
     .buddy-avatar.tier-4 {
-      border: 4px solid transparent;
+      border: 3px solid transparent;
       background:
         linear-gradient(135deg, #FFF9FB 0%, #F2F9FF 50%, #F4FBF6 100%) padding-box,
         linear-gradient(135deg, #F6AD55, #F687B3, #9F7AEA, #63B3ED, #68D391) border-box;
-      box-shadow: 0 6px 18px rgba(159, 122, 234, 0.28);
+      box-shadow: 0 4px 14px rgba(159, 122, 234, 0.28);
     }
 
     .buddy-hat {
       position: absolute;
-      top: -13px;
+      top: -11px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 1.35rem;
+      font-size: 1.15rem;
       line-height: 1;
       pointer-events: none;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
     }
 
     .buddy-avatar.size-sm .buddy-hat {
-      top: -10px;
-      font-size: 1.05rem;
+      top: -9px;
+      font-size: 0.95rem;
     }
 
     .buddy-avatar.size-lg .buddy-hat {
-      top: -22px;
-      font-size: 2.3rem;
+      top: -18px;
+      font-size: 1.95rem;
     }
 
     .buddy-tier-badge {
       position: absolute;
-      bottom: -7px;
-      right: -7px;
+      bottom: -6px;
+      right: -6px;
       background: #FFFFFF;
       border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 0.72rem;
+      padding: 0 5px;
+      font-size: 0.68rem;
       font-weight: 800;
       border: 1.5px solid #E2E8F0;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
     }
 
     /* ==========================================================================
-       5. STARTSCHERM
+       5. STARTSCHERM (2x3 GRID - PAST ALTIJD IN 1 SCHERM ZONDER SCROLLEN)
        ========================================================================== */
     .welcome-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       background: var(--bg-card);
       border-radius: var(--radius-xl);
-      padding: 16px 20px;
-      margin-bottom: 16px;
+      padding: clamp(10px, 1.6dvh, 14px) 14px;
+      margin-bottom: clamp(8px, 1.4dvh, 12px);
       box-shadow: var(--shadow-soft);
       border: 2px solid #ECE7DC;
+      flex-shrink: 0;
     }
 
     .welcome-text h1 {
-      margin: 0 0 4px 0;
-      font-size: clamp(1.35rem, 3.4vw, 1.7rem);
+      margin: 0 0 2px 0;
+      font-size: clamp(1.1rem, 4.2vw, 1.4rem);
     }
 
     .welcome-text p {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: clamp(0.8rem, 3.1vw, 0.92rem);
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.3;
     }
 
     .active-buddy-card {
@@ -286,93 +287,97 @@
       flex-direction: column;
       align-items: center;
       background: var(--sage-light);
-      padding: 12px 14px 8px 14px;
+      padding: 8px 10px 6px 10px;
       border-radius: var(--radius-lg);
       cursor: pointer;
-      min-width: 96px;
-      border: 2px solid #D0E6DA;
+      min-width: 76px;
+      border: 2px solid #CBE4D5;
+      flex-shrink: 0;
     }
 
     .active-buddy-card span {
-      margin-top: 6px;
-      font-size: 0.8rem;
+      margin-top: 3px;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--sage-dark);
     }
 
+    /* 2 kolommen x 3 rijen die samen alle resterende hoogte vullen */
     .category-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-rows: repeat(3, 1fr);
+      gap: clamp(8px, 1.4dvh, 12px);
       flex: 1;
-    }
-
-    @media (max-width: 540px) {
-      .category-grid {
-        grid-template-columns: 1fr;
-      }
+      min-height: 0;
     }
 
     .cat-card {
       display: flex;
+      flex-direction: column;
+      justify-content: center;
       align-items: center;
-      gap: 16px;
+      text-align: center;
+      gap: clamp(4px, 0.9dvh, 8px);
       background: var(--bg-card);
       border: 2px solid #E8E2D5;
       border-radius: var(--radius-xl);
-      padding: 16px 18px;
-      min-height: 82px;
-      text-align: left;
+      padding: clamp(8px, 1.2dvh, 14px) 10px;
+      min-height: 58px;
       cursor: pointer;
-      box-shadow: 0 5px 0 #E2DCD0;
-      transition: transform 0.13s ease;
+      box-shadow: 0 4px 0 #E2DCD0;
+      transition: transform 0.1s ease;
+      overflow: hidden;
     }
 
     .cat-card:active {
       transform: translateY(3px);
-      box-shadow: 0 2px 0 #E2DCD0;
+      box-shadow: 0 1px 0 #E2DCD0;
     }
 
     .cat-icon {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      font-size: 1.65rem;
+      width: clamp(40px, 6dvh, 52px);
+      height: clamp(40px, 6dvh, 52px);
+      border-radius: 14px;
+      font-size: clamp(1.3rem, 3dvh, 1.65rem);
       flex-shrink: 0;
     }
 
     .cat-info h2 {
-      margin: 0 0 4px 0;
-      font-size: 1.15rem;
+      margin: 0;
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      line-height: 1.2;
     }
 
     .cat-info p {
-      margin: 0;
-      font-size: 0.9rem;
+      margin: 2px 0 0 0;
+      font-size: clamp(0.74rem, 2.8vw, 0.85rem);
       color: var(--text-muted);
+      line-height: 1.2;
     }
 
     /* ==========================================================================
-       6. SPEELSCHERM (MICRO-DOEL VAN 5 STERREN)
+       6. SPEELSCHERM (EXACT 100DVH ZONDER SCROLLEN OP IPHONE SE T/M IPAD)
        ========================================================================== */
     .progress-header {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      padding: 12px 16px;
-      margin-bottom: 14px;
+      padding: clamp(7px, 1.1dvh, 10px) 12px;
+      margin-bottom: clamp(6px, 1dvh, 10px);
       box-shadow: var(--shadow-soft);
       border: 2px solid #ECE7DC;
+      flex-shrink: 0;
     }
 
     .progress-label-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
+      margin-bottom: 5px;
+      font-size: clamp(0.8rem, 3vw, 0.9rem);
       font-weight: 800;
       color: var(--text-muted);
     }
@@ -381,25 +386,24 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr) auto;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .star-slot {
-      height: 36px;
-      border-radius: 12px;
+      height: clamp(28px, 4dvh, 34px);
+      border-radius: 10px;
       background: var(--bg-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: clamp(1rem, 2.3dvh, 1.2rem);
       border: 2px solid transparent;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.25s ease, background-color 0.25s ease;
     }
 
     .star-slot.filled {
       background: var(--ochre-light);
       border-color: var(--ochre);
-      transform: scale(1.04);
     }
 
     .star-slot.current {
@@ -408,123 +412,130 @@
     }
 
     .chest-goal {
-      font-size: 1.55rem;
-      padding-left: 4px;
+      font-size: clamp(1.25rem, 2.8dvh, 1.5rem);
+      padding-left: 2px;
     }
 
     .buddy-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--sky-light);
       border: 2px solid #D1E5F0;
       border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: clamp(6px, 1dvh, 10px) 12px;
+      margin-bottom: clamp(6px, 1dvh, 10px);
+      flex-shrink: 0;
     }
 
     .buddy-speech {
-      font-size: 1rem;
+      font-size: clamp(0.84rem, 3.2vw, 0.96rem);
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.28;
       flex: 1;
+      min-width: 0;
     }
 
     .hint-toggle-btn {
       background: var(--bg-card);
       border: 2px solid var(--sky);
       color: var(--sky-dark);
-      border-radius: 14px;
-      padding: 10px 14px;
-      min-height: 48px;
+      border-radius: 12px;
+      padding: 0 10px;
+      height: 44px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: clamp(0.78rem, 2.9vw, 0.86rem);
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 3px 0 #C4DFEC;
+      box-shadow: 0 2px 0 #C4DFEC;
+      flex-shrink: 0;
     }
 
     .hint-toggle-btn:active {
       transform: translateY(2px);
+      box-shadow: none;
     }
 
+    /* De som-kaart pakt flexibele ruimte en krimpt mee als hulpblokjes openstaan */
     .question-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
-      padding: 22px 18px;
+      padding: clamp(10px, 1.8dvh, 18px) 14px;
       text-align: center;
       box-shadow: var(--shadow-soft);
       border: 2px solid #ECE7DC;
-      margin-bottom: 16px;
+      margin-bottom: clamp(8px, 1.4dvh, 12px);
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      overflow: hidden;
     }
 
     .question-sublabel {
-      font-size: 0.92rem;
+      font-size: clamp(0.75rem, 2.8vw, 0.85rem);
       font-weight: 800;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     .question-text {
-      font-size: clamp(2.3rem, 6.8vw, 3.7rem);
+      font-size: clamp(2rem, 7.5vw, 3.2rem);
       font-weight: 900;
       letter-spacing: 0.02em;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    /* Visuele Hulpblokjes */
+    /* Compacte Visuele Hulpblokjes zodat ze nooit de knoppen wegdrukken */
     .visual-helper-area {
       display: none;
-      margin-top: 16px;
-      padding: 12px 14px;
+      margin-top: clamp(6px, 1.2dvh, 12px);
+      padding: 8px 10px;
       background: var(--bg-soft);
-      border-radius: var(--radius-lg);
+      border-radius: 14px;
       width: 100%;
-      max-width: 540px;
+      max-width: 480px;
     }
 
     .visual-helper-area.visible {
       display: block;
-      animation: gentleFade 0.25s ease-out;
+      animation: gentleFade 0.2s ease-out;
     }
 
     .helper-caption {
-      font-size: 0.9rem;
+      font-size: clamp(0.76rem, 2.8vw, 0.84rem);
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .blocks-container {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 6px;
       align-items: center;
     }
 
     .ten-frame {
       display: grid;
-      grid-template-columns: repeat(5, 22px);
-      grid-template-rows: repeat(2, 22px);
-      gap: 4px;
+      grid-template-columns: repeat(5, clamp(14px, 3.6vw, 18px));
+      grid-template-rows: repeat(2, clamp(14px, 3.6vw, 18px));
+      gap: 3px;
       background: #FFFFFF;
-      padding: 6px;
-      border-radius: 10px;
-      border: 2px solid #DCD5C7;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1.5px solid #DCD5C7;
     }
 
     .block-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
       background: #ECE7DC;
     }
 
@@ -538,161 +549,195 @@
 
     .block-dot.crossed {
       background: #CBD5E0;
-      opacity: 0.4;
+      opacity: 0.38;
     }
 
     .group-pill {
       display: inline-flex;
       flex-wrap: wrap;
-      max-width: 110px;
-      gap: 4px;
+      max-width: 86px;
+      gap: 3px;
       background: #FFFFFF;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border: 2px solid #DCD5C7;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #DCD5C7;
       justify-content: center;
     }
 
-    /* Antwoordknoppen */
+    /* 4 Grote Touch-Antwoordknoppen (min 58-64px hoog, altijd zichtbaar onderin) */
     .answers-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 8px;
+      gap: clamp(8px, 1.4dvh, 12px);
+      flex-shrink: 0;
     }
 
     .answer-btn {
-      min-height: 76px;
+      height: clamp(58px, 9.2dvh, 74px);
+      min-height: 58px;
       border-radius: var(--radius-xl);
       border: 3px solid #E2DDD2;
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      font-size: clamp(1.6rem, 5.5vw, 2.15rem);
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 6px 0 #DFD9CC;
-      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 0 #DFD9CC;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .answer-btn:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #DFD9CC;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #DFD9CC;
     }
 
-    /* Zachte faalangst-vrije feedback bij fout antwoord */
+    /* Faalangst-vrij foutje: geen trillen, alleen zacht amber & gedimd */
     .answer-btn.gentle-wrong {
       background: var(--amber-bg);
       border-color: var(--amber-soft);
       color: #9C7444;
       box-shadow: none;
-      transform: translateY(3px);
+      transform: translateY(2px);
       opacity: 0.72;
       cursor: default;
-      animation: softWobble 0.32s ease;
     }
 
     .answer-btn.gentle-correct {
       background: var(--sage);
       border-color: var(--sage-dark);
       color: #FFFFFF;
-      box-shadow: 0 6px 0 var(--sage-dark);
-      transform: scale(1.03);
-    }
-
-    @keyframes softWobble {
-      0%, 100% { transform: translateX(0) translateY(3px); }
-      25% { transform: translateX(-5px) translateY(3px); }
-      75% { transform: translateX(5px) translateY(3px); }
+      box-shadow: 0 4px 0 var(--sage-dark);
     }
 
     /* ==========================================================================
-       7. CADEAUTJE / BELONINGSSCHERM
+       7. CADEAUTJE / BELONINGSSCHERM (PAST OOK IN 100DVH ZONDER SCROLLEN)
        ========================================================================== */
     .reward-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
-      padding: 28px 20px;
+      padding: clamp(16px, 2.8dvh, 24px) 16px;
       text-align: center;
       box-shadow: var(--shadow-soft);
       border: 2px solid #ECE7DC;
-      margin: auto 0;
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: clamp(10px, 1.8dvh, 14px);
     }
 
     .reward-badge {
       background: var(--ochre-light);
       color: var(--ochre-dark);
       font-weight: 800;
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: clamp(0.82rem, 3.2vw, 0.94rem);
     }
 
     .reward-stage {
-      padding: 18px 0 6px 0;
-      animation: floatGentle 2.8s ease-in-out infinite;
-    }
-
-    @keyframes floatGentle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      padding: 8px 0 2px 0;
     }
 
     .reward-bio {
       background: var(--bg-soft);
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: var(--radius-lg);
-      font-size: 0.98rem;
+      font-size: clamp(0.86rem, 3.3vw, 0.96rem);
       color: var(--text-main);
       font-weight: 600;
-      max-width: 400px;
+      max-width: 380px;
+      line-height: 1.35;
     }
 
     .primary-cta {
       width: 100%;
-      max-width: 360px;
-      min-height: 62px;
+      max-width: 340px;
+      height: clamp(54px, 8dvh, 62px);
+      min-height: 54px;
       border-radius: var(--radius-xl);
       border: none;
       background: var(--sage);
       color: #FFFFFF;
-      font-size: 1.2rem;
+      font-size: clamp(1.02rem, 4vw, 1.15rem);
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 0 var(--sage-dark);
+      box-shadow: 0 4px 0 var(--sage-dark);
     }
 
     .primary-cta:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 var(--sage-dark);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--sage-dark);
     }
 
     .secondary-cta {
       width: 100%;
-      max-width: 360px;
-      min-height: 52px;
+      max-width: 340px;
+      height: clamp(46px, 6.8dvh, 52px);
+      min-height: 46px;
       border-radius: var(--radius-lg);
       border: 2px solid #DCD6C8;
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 1.02rem;
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
       font-weight: 700;
       cursor: pointer;
     }
 
     /* ==========================================================================
-       8. VERZAMELBOEK (50 VRIENDJES IN 5 RUSTIGE WERELD-TABBLADEN)
+       8. VERZAMELBOEK (HEADER & TABS VAST, ALLEEN DE LIJST SCROLLT SOEPEL)
        ========================================================================== */
+    .book-header-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #ECE7DC;
+      flex-shrink: 0;
+    }
+
+    .book-header-card h1 {
+      margin: 0 0 2px 0;
+      font-size: clamp(1.05rem, 4vw, 1.3rem);
+    }
+
+    .book-header-card p {
+      margin: 0;
+      font-size: clamp(0.76rem, 2.9vw, 0.85rem);
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    /* Hoedjes-balk blijft vast bovenaan het boek */
+    .hat-selector-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ochre-light);
+      border: 2px solid #F0D6B5;
+      border-radius: var(--radius-lg);
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 5 Wereld-tabbladen blijven vast bovenaan */
     .world-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
       scrollbar-width: none;
+      flex-shrink: 0;
     }
 
     .world-tabs::-webkit-scrollbar {
@@ -701,14 +746,14 @@
 
     .world-tab {
       flex-shrink: 0;
-      padding: 10px 14px;
-      min-height: 46px;
-      border-radius: 14px;
+      padding: 0 12px;
+      height: 40px;
+      border-radius: 12px;
       border: 2px solid #E5DFD2;
       background: var(--bg-card);
       color: var(--text-muted);
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
@@ -718,28 +763,42 @@
       color: #FFFFFF;
     }
 
+    /* Alleen dit binnengedeelte van het Verzamelboek mag verticaal scrollen */
+    .book-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+      padding-bottom: 12px;
+    }
+
     .sticker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 12px;
-      padding-bottom: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .sticker-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .sticker-item {
       background: var(--bg-card);
       border: 2px solid #E8E2D5;
       border-radius: var(--radius-lg);
-      padding: 18px 10px 12px 10px;
+      padding: 14px 8px 10px 8px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.14s ease;
     }
 
     .sticker-item.unlocked:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     .sticker-item.selected-buddy {
@@ -748,49 +807,35 @@
     }
 
     .sticker-item.locked {
-      opacity: 0.62;
+      opacity: 0.65;
       background: var(--bg-soft);
       cursor: default;
     }
 
     .sticker-name {
       font-weight: 800;
-      font-size: 0.95rem;
-      margin-top: 8px;
+      font-size: 0.9rem;
+      margin-top: 6px;
     }
 
     .sticker-tier-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      margin-top: 3px;
+      margin-top: 2px;
       color: var(--text-muted);
     }
 
     .sticker-bio-mini {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.25;
+      margin-top: 3px;
+      line-height: 1.22;
     }
 
-    /* Hoedje wisselaar bij actief maatje in het boek */
-    .hat-selector-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--ochre-light);
-      border: 2px solid #F0D6B5;
-      border-radius: var(--radius-lg);
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Ouder reset balk onderaan verzamelboek (3 sec ingedrukt houden) */
+    /* Ouder reset balk onderaan in de scroll-lijst */
     .parent-reset-zone {
-      margin-top: auto;
-      padding: 16px 0 8px 0;
+      margin-top: 16px;
+      padding: 8px 0;
       text-align: center;
     }
 
@@ -799,8 +844,8 @@
       border: 1.5px dashed #CBD5E0;
       color: var(--text-muted);
       border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 0.85rem;
+      padding: 10px 14px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       position: relative;
@@ -813,7 +858,7 @@
       top: 0;
       bottom: 0;
       width: 0%;
-      background: rgba(223, 158, 88, 0.25);
+      background: rgba(227, 162, 91, 0.28);
       pointer-events: none;
     }
   </style>
@@ -840,12 +885,12 @@
       </div>
     </header>
 
-    <!-- SCHERM 1: STARTSCHERM -->
+    <!-- SCHERM 1: STARTSCHERM (GEEN SCROLLEN, 2x3 GRID) -->
     <main id="screenHome" class="screen active">
       <section class="welcome-banner">
         <div class="welcome-text">
           <h1>Hoi topper! 👋</h1>
-          <p>Kies een oefening. Elke <strong>5 sterren</strong> verdien je een cadeautje voor je verzamelboek!</p>
+          <p>Kies een oefening. Elke <strong>5 sterren</strong> een cadeautje!</p>
         </div>
         <div class="active-buddy-card" id="homeBuddyCard" title="Bekijk je vriendjes">
           <div id="homeBuddyAvatar"></div>
@@ -856,7 +901,7 @@
       <section class="category-grid" id="categoryGrid"></section>
     </main>
 
-    <!-- SCHERM 2: SPELEN (5 SOMMEN PER RONDE) -->
+    <!-- SCHERM 2: SPELEN (5 SOMMEN PER RONDE - ALLES IN 1 SCHERM) -->
     <main id="screenPlay" class="screen">
       <div class="progress-header">
         <div class="progress-label-row">
@@ -876,7 +921,7 @@
       <div class="buddy-bar">
         <div id="playBuddyAvatar"></div>
         <div class="buddy-speech" id="buddySpeech">Neem rustig de tijd. Jij kunt dit!</div>
-        <button class="hint-toggle-btn" id="toggleHelperBtn">🧱 Hulpblokjes</button>
+        <button class="hint-toggle-btn" id="toggleHelperBtn">🧱 Blokjes</button>
       </div>
 
       <div class="question-card">
@@ -892,11 +937,11 @@
       <div class="answers-grid" id="answersGrid"></div>
     </main>
 
-    <!-- SCHERM 3: CADEAUTJE NA 5 SOMMEN -->
+    <!-- SCHERM 3: CADEAUTJE NA 5 SOMMEN (PAST IN 1 SCHERM) -->
     <main id="screenReward" class="screen">
       <div class="reward-card">
         <div class="reward-badge" id="rewardBadgeText">🎉 5 sterren verzameld!</div>
-        <h2 style="margin:0; font-size:1.65rem;" id="rewardTitle">Nieuw vriendje!</h2>
+        <h2 style="margin:0; font-size:clamp(1.3rem, 5vw, 1.65rem);" id="rewardTitle">Nieuw vriendje!</h2>
         <div class="reward-stage" id="rewardAvatarStage"></div>
         <div class="reward-bio" id="rewardBioText"></div>
         <button class="primary-cta" id="nextRoundBtn">Nog een ronde van 5 ⭐</button>
@@ -904,37 +949,36 @@
       </div>
     </main>
 
-    <!-- SCHERM 4: VERZAMELBOEK (50 VRIENDJES + EVOLUTIES + HOEDJES) -->
+    <!-- SCHERM 4: VERZAMELBOEK (HEADER & TABS VAST, ALLEEN GRID SCROLLT) -->
     <main id="screenStickers" class="screen">
-      <div class="welcome-banner" style="margin-bottom:12px;">
-        <div class="welcome-text">
+      <div class="book-header-card">
+        <div>
           <h1>Verzamelboek (<span id="bookUnlockedCount">1</span>/50) 🐾</h1>
-          <p>Tik op een vriendje als jouw maatje. Dubbele vriendjes groeien naar <strong>Zilver, Goud & Regenboog</strong>!</p>
+          <p>Tik op een vriendje als maatje. Dubbelen groeien naar Zilver, Goud & Regenboog!</p>
         </div>
         <button class="icon-btn" id="closeStickersBtn">Terug</button>
       </div>
 
-      <!-- Hoedje wisselen voor het gekozen maatje -->
       <div class="hat-selector-bar">
-        <div style="font-weight:800; font-size:0.92rem;" id="activeBuddyHatTitle">
-          Maatje hoedje wisselen:
+        <div style="font-weight:800; font-size:0.85rem; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="activeBuddyHatTitle">
+          Maatje hoedje:
         </div>
-        <button class="icon-btn" style="height:42px; min-width:auto; font-size:0.9rem;" id="cycleHatBtn">
-          🎩 Wissel hoedje (<span id="unlockedHatsCount">1</span>)
+        <button class="icon-btn" style="height:38px; font-size:0.82rem; flex-shrink:0;" id="cycleHatBtn">
+          🎩 Wissel (<span id="unlockedHatsCount">2</span>/12)
         </button>
       </div>
 
-      <!-- 5 rustige wereld-tabbladen van elk 10 vriendjes -->
       <div class="world-tabs" id="worldTabs"></div>
 
-      <div class="sticker-grid" id="stickerGrid"></div>
+      <div class="book-scroll-area" id="bookScrollArea">
+        <div class="sticker-grid" id="stickerGrid"></div>
 
-      <!-- Beveiligde ouder-resetknop (3 seconden ingedrukt houden) -->
-      <div class="parent-reset-zone">
-        <button class="hold-reset-btn" id="holdResetBtn">
-          <div class="hold-reset-progress" id="holdResetProgress"></div>
-          <span id="holdResetLabel">🔒 Ouders: houd 3 sec ingedrukt om opnieuw te beginnen</span>
-        </button>
+        <div class="parent-reset-zone">
+          <button class="hold-reset-btn" id="holdResetBtn">
+            <div class="hold-reset-progress" id="holdResetProgress"></div>
+            <span id="holdResetLabel">🔒 Ouders: houd 3 sec ingedrukt om te resetten</span>
+          </button>
+        </div>
       </div>
     </main>
   </div>
@@ -986,23 +1030,20 @@
         this.tone(440, 'sine', 0.07, 0.07, 0);
       }
 
-      // Zachte marimba/harp ping bij goed antwoord
       success() {
-        this.tone(523.25, 'triangle', 0.26, 0.14, 0);     // C5
-        this.tone(659.25, 'triangle', 0.28, 0.14, 0.08);  // E5
-        this.tone(783.99, 'sine', 0.40, 0.15, 0.16);      // G5
+        this.tone(523.25, 'triangle', 0.24, 0.14, 0);
+        this.tone(659.25, 'triangle', 0.26, 0.14, 0.08);
+        this.tone(783.99, 'sine', 0.36, 0.15, 0.16);
       }
 
-      // Heel zacht houten tikje bij hulp/foutje (niet bestraffend)
       gentleWoodTap() {
         this.tone(235, 'sine', 0.14, 0.09, 0);
       }
 
-      // Warm akkoord bij het openen van het cadeautje
       rewardChord() {
         const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
         notes.forEach((n, i) => {
-          this.tone(n, 'triangle', 0.48, 0.13, i * 0.1);
+          this.tone(n, 'triangle', 0.45, 0.13, i * 0.09);
         });
       }
     }
@@ -1010,31 +1051,33 @@
     const audio = new GentleAudio();
 
     /* ==========================================================================
-       2. DE 50 UNIEKE REKEN-VRIENDJES (5 WERELDEN × 10 VRIENDJES) & HOEDJES
+       2. DE 50 UNIEKE REKEN-VRIENDJES (5 WERELDEN × 10) & 12 HOEDJES
        ========================================================================== */
     const WORLDS = [
-      { id: 0, label: '🌲 Bosvriendjes' },
-      { id: 1, label: '🌻 Boerderij & Tuin' },
-      { id: 2, label: '🌊 Waterwereld' },
-      { id: 3, label: '🦁 Savanne & Jungle' },
-      { id: 4, label: '✨ Fantasie & Ruimte' }
+      { id: 0, label: '🌲 Bos' },
+      { id: 1, label: '🌊 Oceaan' },
+      { id: 2, label: '🌻 Boerderij' },
+      { id: 3, label: '🦁 Jungle' },
+      { id: 4, label: '✨ Magie' }
     ];
 
     const HATS = [
       { id: 'none', icon: '', name: 'Geen hoedje' },
+      { id: 'sprout', icon: '🌱', name: 'Geluksblaadje' },
       { id: 'crown', icon: '👑', name: 'Gouden Kroontje' },
       { id: 'bow', icon: '🎀', name: 'Lief Strikje' },
       { id: 'tophat', icon: '🎩', name: 'Tovenaarshoed' },
       { id: 'flower', icon: '🌸', name: 'Lentebloem' },
       { id: 'party', icon: '🎉', name: 'Feestmuts' },
-      { id: 'glasses', icon: '😎', name: 'Stoere Bril' },
+      { id: 'glasses', icon: '😎', name: 'Zonnebril' },
       { id: 'star', icon: '⭐', name: 'Sterrenspeld' },
       { id: 'cap', icon: '🧢', name: 'Sportpet' },
-      { id: 'sprout', icon: '🌱', name: 'Geluksblaadje' }
+      { id: 'heart', icon: '💖', name: 'Hartjeskroon' },
+      { id: 'wizard', icon: '🪄', name: 'Toverster' }
     ];
 
     const TIER_NAMES = {
-      1: { label: 'Basis', badge: '🥉' },
+      1: { label: 'Normaal', badge: '🥉' },
       2: { label: 'Zilver', badge: '🥈' },
       3: { label: 'Goud', badge: '🥇' },
       4: { label: 'Regenboog', badge: '🌈' }
@@ -1042,61 +1085,61 @@
 
     const FRIENDS = [
       // Wereld 0: Bosvriendjes (1-10)
-      { id: 1, world: 0, emoji: '🦊', name: 'Vosje Finn', bio: 'Houdt van rustige wandelingen en slimme plussommen.' },
-      { id: 2, world: 0, emoji: '🦉', name: 'Uiltje Ollie', bio: 'Telt ’s avonds alle twinkelende sterren aan de hemel.' },
-      { id: 3, world: 0, emoji: '🦔', name: 'Egeltje Saar', bio: 'Verzamelt herfstblaadjes in groepjes van vijf.' },
-      { id: 4, world: 0, emoji: '🐿️', name: 'Eekhoorn Noor', bio: 'Bewart precies tien eikeltjes in haar holletje.' },
-      { id: 5, world: 0, emoji: '🐻', name: 'Beertje Bram', bio: 'Geeft altijd een dikke knuffel als een som lastig is.' },
-      { id: 6, world: 0, emoji: '🦌', name: 'Hertje Lotte', bio: 'Maakt grote sprongen van tien op de getallenlijn.' },
-      { id: 7, world: 0, emoji: '🦡', name: 'Dasje Daan', bio: 'Graaft de mooiste rekenschatten op onder de bomen.' },
-      { id: 8, world: 0, emoji: '🐇', name: 'Konijntje Pip', bio: 'Huppelt vrolijk met sprongen van twee door het gras.' },
-      { id: 9, world: 0, emoji: '🦝', name: 'Wasbeer Max', bio: 'Wast zijn pootjes en telt elke vinger keurig na.' },
-      { id: 10, world: 0, emoji: '🐺', name: 'Wolfje Luna', bio: 'Luistert rustig naar de wind en moedigt je aan.' },
+      { id: 1, world: 0, emoji: '🐼', name: 'Pip de Panda', bio: 'Houdt van rustige wandelingen en slimme plussommen.' },
+      { id: 2, world: 0, emoji: '🦫', name: 'Bram de Bever', bio: 'Bouwt dammen van precies tien stokjes.' },
+      { id: 3, world: 0, emoji: '🦉', name: 'Luna de Uil', bio: 'Telt ’s avonds alle twinkelende sterren aan de hemel.' },
+      { id: 4, world: 0, emoji: '🦊', name: 'Vosje Finn', bio: 'Slim en rustig: stap voor stap komt hij er altijd.' },
+      { id: 5, world: 0, emoji: '🦔', name: 'Egeltje Saar', bio: 'Verzamelt herfstblaadjes in groepjes van vijf.' },
+      { id: 6, world: 0, emoji: '🐿️', name: 'Eekhoorn Noor', bio: 'Bewart precies tien eikeltjes in haar holletje.' },
+      { id: 7, world: 0, emoji: '🐻', name: 'Beertje Boris', bio: 'Geeft een dikke knuffel als een som lastig is.' },
+      { id: 8, world: 0, emoji: '🦌', name: 'Hertje Lotte', bio: 'Maakt grote sprongen van tien op de getallenlijn.' },
+      { id: 9, world: 0, emoji: '🐇', name: 'Konijntje Pluis', bio: 'Huppelt vrolijk met sprongen van twee door het gras.' },
+      { id: 10, world: 0, emoji: '🦝', name: 'Wasbeer Max', bio: 'Wast zijn pootjes en telt elke vinger keurig na.' },
 
-      // Wereld 1: Boerderij & Tuin (11-20)
-      { id: 11, world: 1, emoji: '🐶', name: 'Puppie Bo', bio: 'Kwispelt blij bij elke ster die jij verdient!' },
-      { id: 12, world: 1, emoji: '🐱', name: 'Poesje Mila', bio: 'Spint zachtjes terwijl jij rustig nadenkt.' },
-      { id: 13, world: 1, emoji: '🐷', name: 'Biggetje Knor', bio: 'Vindt splitsen en verdubbelen reuzegezellig.' },
-      { id: 14, world: 1, emoji: '🐮', name: 'Koe Klara', bio: 'Telt alle madeliefjes in de groene wei.' },
-      { id: 15, world: 1, emoji: '🐑', name: 'Schaapje Wol', bio: 'Is superzacht en helpt je kalm te blijven.' },
-      { id: 16, world: 1, emoji: '🐥', name: 'Kuikentje Piep', bio: 'Klein maar dapper, net als jij!' },
-      { id: 17, world: 1, emoji: '🐴', name: 'Pony Sterre', bio: 'Galoppeert vrolijk door de tafel van tien.' },
-      { id: 18, world: 1, emoji: '🐝', name: 'Bijtje Zoem', bio: 'Vliegt van bloem naar bloem om honing te tellen.' },
-      { id: 19, world: 1, emoji: '🐞', name: 'Lieveheersbeestje Stip', bio: 'Heeft evenveel stippen links als rechts!' },
-      { id: 20, world: 1, emoji: '🦋', name: 'Vlinder Fien', bio: 'Fladdert rustig rond en viert jouw succes.' },
+      // Wereld 1: Oceaan & Water (11-20)
+      { id: 11, world: 1, emoji: '🐬', name: 'Dolfijn Sam', bio: 'Maakt een vrolijke duik bij elk goed antwoord.' },
+      { id: 12, world: 1, emoji: '🐢', name: 'Schildpad Tom', bio: 'Doet alles lekker op zijn eigen rustige tempo.' },
+      { id: 13, world: 1, emoji: '🐙', name: 'Octopus Otto', bio: 'Heeft acht armen om mee te helpen tellen!' },
+      { id: 14, world: 1, emoji: '🐳', name: 'Walvis Waldi', bio: 'Spuit een fonteintje van geluk als je klaar bent.' },
+      { id: 15, world: 1, emoji: '🐧', name: 'Pinguïn Pien', bio: 'Glijdt soepel over het ijs naar het goede antwoord.' },
+      { id: 16, world: 1, emoji: '🦭', name: 'Zeehondje Flip', bio: 'Klapt met zijn vinnen voor jouw inzet!' },
+      { id: 17, world: 1, emoji: '🐠', name: 'Koraalvis Nemo', bio: 'Zwemt tussen kleurrijke schelpen op de zeebodem.' },
+      { id: 18, world: 1, emoji: '🦀', name: 'Krabbetje Kees', bio: 'Telt tot tien met zijn twee grote scharen.' },
+      { id: 19, world: 1, emoji: '🐸', name: 'Kikker Kwak', bio: 'Springt van waterlelie naar waterlelie.' },
+      { id: 20, world: 1, emoji: '🦆', name: 'Eendje Kwek', bio: 'Dobbert heerlijk kalm op de vijver.' },
 
-      // Wereld 2: Waterwereld (21-30)
-      { id: 21, world: 2, emoji: '🐬', name: 'Dolfijn Sam', bio: 'Maakt een vrolijke duik bij elk goed antwoord.' },
-      { id: 22, world: 2, emoji: '🐢', name: 'Schildpad Tom', bio: 'Doet alles lekker op zijn eigen rustige tempo.' },
-      { id: 23, world: 2, emoji: '🐙', name: 'Octopus Otto', bio: 'Heeft acht armen om mee te helpen tellen!' },
-      { id: 24, world: 2, emoji: '🐳', name: 'Walvis Waldi', bio: 'Spuit een fonteintje van geluk als je klaar bent.' },
-      { id: 25, world: 2, emoji: '🐧', name: 'Pinguïn Pien', bio: 'Glijdt soepel over het ijs naar het goede antwoord.' },
-      { id: 26, world: 2, emoji: '🦭', name: 'Zeehondje Flip', bio: 'Klapt met zijn vinnen voor jouw inzet!' },
-      { id: 27, world: 2, emoji: '🐠', name: 'Koraalvis Nemo', bio: 'Zwemt tussen kleurrijke schelpen op de zeebodem.' },
-      { id: 28, world: 2, emoji: '🦀', name: 'Krabbetje Kees', bio: 'Telt tot tien met zijn twee grote scharen.' },
-      { id: 29, world: 2, emoji: '🐸', name: 'Kikker Kwak', bio: 'Springt van waterlelie naar waterlelie.' },
-      { id: 30, world: 2, emoji: '🦆', name: 'Eendje Kwek', bio: 'Dobbert heerlijk kalm op de vijver.' },
+      // Wereld 2: Boerderij & Tuin (21-30)
+      { id: 21, world: 2, emoji: '🐶', name: 'Puppie Bo', bio: 'Kwispelt blij bij elke ster die jij verdient!' },
+      { id: 22, world: 2, emoji: '🐱', name: 'Poesje Mila', bio: 'Spint zachtjes terwijl jij rustig nadenkt.' },
+      { id: 23, world: 2, emoji: '🐷', name: 'Biggetje Knor', bio: 'Vindt splitsen en verdubbelen reuzegezellig.' },
+      { id: 24, world: 2, emoji: '🐮', name: 'Koe Klara', bio: 'Telt alle madeliefjes in de groene wei.' },
+      { id: 25, world: 2, emoji: '🐑', name: 'Schaapje Wol', bio: 'Is superzacht en helpt je kalm te blijven.' },
+      { id: 26, world: 2, emoji: '🐥', name: 'Kuikentje Piep', bio: 'Klein maar dapper, net als jij!' },
+      { id: 27, world: 2, emoji: '🐴', name: 'Pony Sterre', bio: 'Galoppeert vrolijk door de tafel van tien.' },
+      { id: 28, world: 2, emoji: '🐝', name: 'Bijtje Zoem', bio: 'Vliegt van bloem naar bloem om honing te tellen.' },
+      { id: 29, world: 2, emoji: '🐞', name: 'Stip het Beestje', bio: 'Heeft evenveel stippen links als rechts!' },
+      { id: 30, world: 2, emoji: '🦋', name: 'Vlinder Fien', bio: 'Fladdert rustig rond en viert jouw succes.' },
 
-      // Wereld 3: Savanne & Jungle (31-40)
+      // Wereld 3: Jungle & Safari (31-40)
       { id: 31, world: 3, emoji: '🦁', name: 'Leeuwtje Leo', bio: 'Heeft een dapper hart en geeft nooit op.' },
       { id: 32, world: 3, emoji: '🐘', name: 'Olifantje Ella', bio: 'Onthoudt alle tafels met haar grote oren.' },
       { id: 33, world: 3, emoji: '🦒', name: 'Giraf Gigi', bio: 'Kan hoog over alle tientallen heen kijken.' },
-      { id: 34, world: 3, emoji: '🐼', name: 'Panda Poe', bio: 'Knabbelt op bamboe en rekent stap voor stap.' },
-      { id: 35, world: 3, emoji: '🐨', name: 'Koala Kiki', bio: 'Houdt van rustige pauzes in de eucalyptusboom.' },
-      { id: 36, world: 3, emoji: '🐒', name: 'Aapje Joep', bio: 'Slingert vrolijk van de ene som naar de andere.' },
-      { id: 37, world: 3, emoji: '🦓', name: 'Zebra Zaza', bio: 'Telt al haar zwarte en witte strepen netjes.' },
-      { id: 38, world: 3, emoji: '🦜', name: 'Papegaai Paco', bio: 'Zegt steeds: "Wat doe jij het goed!"' },
-      { id: 39, world: 3, emoji: '🦥', name: 'Luiaard Luuk', bio: 'Herinnert je eraan dat haasten helemaal niet hoeft.' },
-      { id: 40, world: 3, emoji: '🦩', name: 'Flamingo Flo', bio: 'Staat superknap op één been te rekenen.' },
+      { id: 34, world: 3, emoji: '🐨', name: 'Koala Kiki', bio: 'Houdt van rustige pauzes in de eucalyptusboom.' },
+      { id: 35, world: 3, emoji: '🐒', name: 'Aapje Joep', bio: 'Slingert vrolijk van de ene som naar de andere.' },
+      { id: 36, world: 3, emoji: '🦓', name: 'Zebra Zaza', bio: 'Telt al haar zwarte en witte strepen netjes.' },
+      { id: 37, world: 3, emoji: '🦜', name: 'Papegaai Paco', bio: 'Zegt steeds: "Wat doe jij het goed!"' },
+      { id: 38, world: 3, emoji: '🦥', name: 'Luiaard Luuk', bio: 'Herinnert je eraan dat haasten helemaal niet hoeft.' },
+      { id: 39, world: 3, emoji: '🦩', name: 'Flamingo Flo', bio: 'Staat superknap op één been te rekenen.' },
+      { id: 40, world: 3, emoji: '🐅', name: 'Tijgertje Tim', bio: 'Sluipend en geconcentreerd naar elk antwoord.' },
 
-      // Wereld 4: Fantasie & Ruimte (41-50)
+      // Wereld 4: Magie & Ruimte (41-50)
       { id: 41, world: 4, emoji: '🦄', name: 'Eenhoorn Nova', bio: 'Strooit zachte sterrenstof over je rekenwerk.' },
       { id: 42, world: 4, emoji: '🐲', name: 'Draakje Duco', bio: 'Blaast warme, vriendelijke wolkjes van trots.' },
       { id: 43, world: 4, emoji: '🦖', name: 'Dino Dex', bio: 'Een superlieve dino die dol is op grote getallen.' },
       { id: 44, world: 4, emoji: '🤖', name: 'Robotje Robo', bio: 'Piept vrolijk: "Biep-boep, rekenkracht geactiveerd!"' },
       { id: 45, world: 4, emoji: '👽', name: 'Ruimtevriendje Zorg', bio: 'Kwam helemaal van de maan om jou te helpen.' },
       { id: 46, world: 4, emoji: '🧚', name: 'Elfje Roos', bio: 'Fluistert handige rekentrucjes in je oor.' },
-      { id: 47, world: 4, emoji: '🧜‍♀️', name: 'Zeemeermin Coral', bio: 'Zingt een zacht liedje over parels en sterren.' },
+      { id: 47, world: 4, emoji: '🧜‍♀️', name: 'Meermin Coral', bio: 'Zingt een zacht liedje over parels en sterren.' },
       { id: 48, world: 4, emoji: '🧙‍♂️', name: 'Tovenaar Merlijn', bio: 'Tovert lastige sommen om in makkelijke blokjes.' },
       { id: 49, world: 4, emoji: '👻', name: 'Spookje Lief', bio: 'Een heel verlegen, lief spookje dat graag meedoet.' },
       { id: 50, world: 4, emoji: '🌟', name: 'Kosmische Ster', bio: 'De allerlaatste sterrenvriend van het hele universum!' }
@@ -1106,30 +1149,30 @@
        3. GROEP 4 SOMMEN & SLIMME AFLEIDERS
        ========================================================================== */
     const CATEGORIES = [
-      { id: 'plus20', title: 'Plus tot 20', desc: 'Bijv. 8 + 7 en 13 + 5', icon: '➕', bg: '#E8F3EE', color: '#4F8A66' },
-      { id: 'min20', title: 'Min tot 20', desc: 'Bijv. 15 − 7 en 18 − 6', icon: '➖', bg: '#E7F2F7', color: '#4E849E' },
-      { id: 'tot100', title: 'Sommen tot 100', desc: 'Bijv. 30 + 40, 45 + 10, 34 + 5', icon: '💯', bg: '#FCF1E3', color: '#BF7E38' },
-      { id: 'tafels', title: 'Tafels (1, 2, 5, 10)', desc: 'Groepjes zoals 4 × 5 en 6 × 2', icon: '✖️', bg: '#EFEBF8', color: '#6D5EA3' },
-      { id: 'splitsen', title: 'Splitsen & Dubbel', desc: 'Dubbele van 7, helft, splitsen', icon: '🧩', bg: '#FDE8EF', color: '#B55779' },
-      { id: 'mix', title: 'Mix Avontuur', desc: 'Alles gezellig door elkaar!', icon: '🌈', bg: '#F2EEE6', color: '#4A5568' }
+      { id: 'plus20', title: 'Plus tot 20', desc: 'Bijv. 8 + 7', icon: '➕', bg: '#EAF4EE', color: '#5B8E70' },
+      { id: 'min20', title: 'Min tot 20', desc: 'Bijv. 15 − 8', icon: '➖', bg: '#EAF2FA', color: '#5881A8' },
+      { id: 'tot100', title: 'Tot 100', desc: '34 + 20, 45 + 3', icon: '💯', bg: '#FCF2E6', color: '#BE7D38' },
+      { id: 'tafels', title: 'Tafels', desc: '1, 2, 5 en 10', icon: '✖️', bg: '#EFEBF8', color: '#6D5EA3' },
+      { id: 'splitsen', title: 'Splits & Dubbel', desc: '14 = 8 + ?, helft', icon: '🧩', bg: '#FDE8EF', color: '#B55779' },
+      { id: 'mix', title: 'Mix Avontuur', desc: 'Alles door elkaar!', icon: '🌈', bg: '#F2EAE0', color: '#4A5568' }
     ];
 
     const MESSAGES = {
       start: [
         'Neem rustig de tijd. Jij kunt dit!',
         'Kijk stap voor stap naar de getallen.',
-        'Druk gerust op Hulpblokjes als je wilt tellen!'
+        'Tik op Blokjes als je wilt tellen!'
       ],
       correct: [
-        'Super knap gedaan! Weer een ster erbij ⭐',
+        'Super knap! Weer een ster erbij ⭐',
         'Helemaal goed! Wat reken jij fijn!',
-        'Yes! Dat heb je slim aangepakt!',
-        'Wauw, goed uitgerekend!'
+        'Gelukt! Dat heb je slim aangepakt!',
+        'Goed bezig! Op naar de volgende!'
       ],
       wrong: [
-        'Bijna! Kijk rustig naar de blokjes en kies een ander vakje.',
-        'Geeft helemaal niets! Tel de stippen maar even mee.',
-        'Goed geprobeerd! Probeer nog eens op je gemak.'
+        'Bijna! Tel de bolletjes maar even mee.',
+        'Geeft niets! Kijk rustig en kies nog eens.',
+        'Goed geprobeerd! Probeer op je gemak.'
       ]
     };
 
@@ -1145,8 +1188,8 @@
       }
 
       if (cat === 'plus20') {
-        const a = randInt(4, 14);
-        const b = randInt(2, 20 - a);
+        const a = randInt(5, 9);
+        const b = randInt(11 - a, 9); // Vaak over het tiental (bijv. 8 + 7)
         return {
           sublabel: 'Plus tot 20',
           text: `${a} + ${b} = ?`,
@@ -1158,8 +1201,8 @@
       }
 
       if (cat === 'min20') {
-        const a = randInt(8, 19);
-        const b = randInt(2, Math.min(9, a - 1));
+        const a = randInt(11, 18);
+        const b = randInt(3, 9);
         return {
           sublabel: 'Min tot 20',
           text: `${a} − ${b} = ?`,
@@ -1173,46 +1216,28 @@
       if (cat === 'tot100') {
         const variant = randInt(1, 3);
         if (variant === 1) {
-          // Tientallen: 30 + 40 of 60 - 20
+          // Bijv. 34 + 20 of 60 - 20
           const isPlus = Math.random() > 0.4;
           if (isPlus) {
-            const a = randInt(1, 6) * 10;
-            const b = randInt(1, 9 - a / 10) * 10;
-            return { sublabel: 'Tientallen', text: `${a} + ${b} = ?`, answer: a + b, helperType: 'tens', a, b, op: '+' };
+            const base = randInt(12, 69);
+            const tens = randInt(1, 3) * 10;
+            return {
+              sublabel: 'Tientallen erbij',
+              text: `${base} + ${tens} = ?`,
+              answer: base + tens,
+              helperType: 'tens',
+              a: Math.floor(base / 10) * 10,
+              b: tens,
+              op: '+',
+              captionOverride: `Er komen ${tens / 10} tientallen (${tens}) bij ${base}:`
+            };
           } else {
             const a = randInt(4, 9) * 10;
             const b = randInt(1, a / 10 - 1) * 10;
-            return { sublabel: 'Tientallen', text: `${a} − ${b} = ?`, answer: a - b, helperType: 'tens', a, b, op: '-' };
+            return { sublabel: 'Tientallen eraf', text: `${a} − ${b} = ?`, answer: a - b, helperType: 'tens', a, b, op: '-' };
           }
         } else if (variant === 2) {
-          // +10 of -10 sprong: bijv. 45 + 10
-          const base = randInt(12, 79);
-          const isPlus = Math.random() > 0.4;
-          if (isPlus) {
-            return {
-              sublabel: 'Sprong van 10',
-              text: `${base} + 10 = ?`,
-              answer: base + 10,
-              helperType: 'tens',
-              a: Math.floor(base / 10) * 10,
-              b: 10,
-              op: '+',
-              captionOverride: `Er komt 1 tiental (10) bij ${base}:`
-            };
-          } else {
-            return {
-              sublabel: 'Sprong van 10',
-              text: `${base} − 10 = ?`,
-              answer: base - 10,
-              helperType: 'tens',
-              a: Math.floor(base / 10) * 10,
-              b: 10,
-              op: '-',
-              captionOverride: `Er gaat 1 tiental (10) af van ${base}:`
-            };
-          }
-        } else {
-          // Eenvoudige som tot 100 zonder tientaloverschrijding: 34 + 5
+          // Bijv. 45 + 3 (zonder tientaloverschrijding)
           const tens = randInt(2, 8) * 10;
           const ones = randInt(2, 5);
           const add = randInt(1, 9 - ones);
@@ -1224,6 +1249,20 @@
             a: ones,
             b: add,
             captionOverride: `Tel eerst de losse bij elkaar: ${ones} + ${add}`
+          };
+        } else {
+          // Bijv. 58 - 4
+          const tens = randInt(2, 8) * 10;
+          const ones = randInt(5, 9);
+          const sub = randInt(1, ones - 1);
+          return {
+            sublabel: 'Sommen tot 100',
+            text: `${tens + ones} − ${sub} = ?`,
+            answer: tens + ones - sub,
+            helperType: 'min',
+            a: ones,
+            b: sub,
+            captionOverride: `Haal eerst de losse eraf: ${ones} − ${sub}`
           };
         }
       }
@@ -1242,11 +1281,11 @@
         };
       }
 
-      // Splitsen, Dubbele & Helft
+      // Splitsen, Dubbel & Helft
       const mode = randInt(1, 3);
       if (mode === 1) {
-        const whole = Math.random() > 0.45 ? 10 : randInt(11, 16);
-        const partA = randInt(2, whole - 2);
+        const whole = Math.random() > 0.4 ? 10 : randInt(12, 16);
+        const partA = randInt(3, whole - 3);
         return {
           sublabel: `Splits ${whole}`,
           text: `${whole} = ${partA} + ?`,
@@ -1259,7 +1298,7 @@
         const n = randInt(3, 10);
         return {
           sublabel: 'Verdubbelen',
-          text: `Dubbele van ${n} = ?`,
+          text: `Dubbel van ${n} = ?`,
           answer: n * 2,
           helperType: 'plus',
           a: n,
@@ -1275,7 +1314,7 @@
           helperType: 'split',
           whole,
           partA: half,
-          captionOverride: `Verdeel ${whole} eerlijk in twee gelijke delen:`
+          captionOverride: `Verdeel ${whole} in twee gelijke groepen:`
         };
       }
     }
@@ -1301,12 +1340,11 @@
     /* ==========================================================================
        4. OPSLAG & VOORTGANG (LOCALSTORAGE)
        ========================================================================== */
-    const STORAGE_KEY = 'rekenvriendje_50_v1';
+    const STORAGE_KEY = 'rekenvriendje_50_v2';
 
     function createInitialState() {
       return {
         totalStars: 0,
-        // unlocked[friendId] = { tier: 1..4, hat: 'none' | hatId }
         unlocked: {
           1: { tier: 1, hat: 'none' }
         },
@@ -1321,7 +1359,6 @@
     let currentCategory = 'plus20';
     let roundStars = 0;
     let currentQuestion = null;
-    let mistakesOnCurrent = 0;
     let isLocked = false;
 
     function loadState() {
@@ -1338,9 +1375,7 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // Negeer als opslag beperkt is
-      }
+      } catch (e) {}
     }
 
     /* ==========================================================================
@@ -1448,15 +1483,15 @@
       if (q.captionOverride) {
         caption.textContent = q.captionOverride;
       } else if (q.helperType === 'plus') {
-        caption.textContent = `Blauw is ${q.a} en oranje is ${q.b}. Tel ze samen:`;
+        caption.textContent = `Blauw is ${q.a} en oranje is ${q.b}:`;
       } else if (q.helperType === 'min') {
-        caption.textContent = `Begin met ${q.a} stippen en haal er ${q.b} weg:`;
+        caption.textContent = `Begin met ${q.a} en haal er ${q.b} weg:`;
       } else if (q.helperType === 'groups') {
-        caption.textContent = `${q.groups} groepjes van ${q.perGroup} stippen:`;
+        caption.textContent = `${q.groups} groepjes van ${q.perGroup}:`;
       } else if (q.helperType === 'split') {
-        caption.textContent = `Samen ${q.whole}. Er zijn er al ${q.partA} blauw:`;
+        caption.textContent = `Samen ${q.whole}. Al ${q.partA} blauw:`;
       } else if (q.helperType === 'tens') {
-        caption.textContent = `Elke staaf is een tiental (10):`;
+        caption.textContent = `Elke staaf is 10:`;
       }
 
       if (q.helperType === 'plus' || q.helperType === 'split') {
@@ -1503,8 +1538,8 @@
           for (let i = 0; i < q.perGroup; i++) {
             const dot = document.createElement('div');
             dot.className = 'block-dot filled-a';
-            dot.style.width = '14px';
-            dot.style.height = '14px';
+            dot.style.width = '11px';
+            dot.style.height = '11px';
             pill.appendChild(dot);
           }
           container.appendChild(pill);
@@ -1515,10 +1550,10 @@
         const count = q.op === '+' ? tensA + tensB : tensA;
         for (let t = 0; t < count; t++) {
           const bar = document.createElement('div');
-          bar.style.padding = '6px 9px';
-          bar.style.borderRadius = '8px';
+          bar.style.padding = '4px 7px';
+          bar.style.borderRadius = '7px';
           bar.style.fontWeight = '800';
-          bar.style.fontSize = '0.88rem';
+          bar.style.fontSize = '0.8rem';
           bar.style.color = '#FFFFFF';
           if (q.op === '+') {
             bar.style.background = t < tensA ? 'var(--sky)' : 'var(--ochre)';
@@ -1533,7 +1568,6 @@
 
     function loadNextQuestion() {
       isLocked = false;
-      mistakesOnCurrent = 0;
       currentQuestion = generateQuestion(currentCategory);
 
       updateStarProgress();
@@ -1581,10 +1615,9 @@
           } else {
             loadNextQuestion();
           }
-        }, 880);
+        }, 850);
       } else {
-        // Faalangst-vrij foutje: subtiel zacht-amber, zacht houten tikje en direct hulpblokjes open!
-        mistakesOnCurrent++;
+        // Faalangst-vrij foutje: alleen dit knopje zacht amber, houten tikje en direct hulpblokjes
         btn.disabled = true;
         btn.classList.add('gentle-wrong');
         audio.gentleWoodTap();
@@ -1596,7 +1629,7 @@
     }
 
     /* ==========================================================================
-       7. CADEAUTJE LOGICA (50 VRIENDJES + ZILVER/GOUD/REGENBOOG + HOEDJES)
+       7. CADEAUTJE LOGICA (50 VRIENDJES + ZILVER/GOUD/REGENBOOG + 12 HOEDJES)
        ========================================================================== */
     function grantGiftAfterRound() {
       audio.rewardChord();
@@ -1605,7 +1638,6 @@
       const lockedIds = allIds.filter(id => !state.unlocked[id]);
       const upgradeableIds = allIds.filter(id => state.unlocked[id] && state.unlocked[id].tier < 4);
 
-      // Ontgrendel ook af en toe een nieuw hoedje
       const lockedHats = HATS.filter(h => !state.unlockedHats.includes(h.id));
       let newHatEarned = null;
       if (lockedHats.length > 0 && Math.random() < 0.45) {
@@ -1619,12 +1651,10 @@
       let bioText = '';
 
       if (lockedIds.length > 0) {
-        // Nieuw vriendje vrijspelen (meestal op volgorde, soms een verrassing uit een andere wereld)
         const pickIndex = Math.random() < 0.75 ? 0 : randInt(0, lockedIds.length - 1);
         const chosenId = lockedIds[pickIndex];
         targetFriend = FRIENDS.find(f => f.id === chosenId);
 
-        // Kleine kans dat een nieuw vriendje direct als Zilver of met een hoedje binnenkomt!
         const startTier = Math.random() < 0.15 ? 2 : 1;
         const assignedHat = newHatEarned
           ? newHatEarned.id
@@ -1637,9 +1667,8 @@
           ? `🥈 Zilveren verrassing! (${Object.keys(state.unlocked).length}/50)`
           : `🎁 Nieuw vriendje (${Object.keys(state.unlocked).length}/50)`;
         titleText = targetFriend.name;
-        bioText = `${targetFriend.bio}${newHatEarned ? ` En je vond ook: ${newHatEarned.icon} ${newHatEarned.name}!` : ''}`;
+        bioText = `${targetFriend.bio}${newHatEarned ? ` Nieuw hoedje: ${newHatEarned.icon} ${newHatEarned.name}!` : ''}`;
       } else if (upgradeableIds.length > 0) {
-        // Alle 50 binnen (of evolutie): upgrade naar Zilver (2) -> Goud (3) -> Regenboog (4)
         const chosenId = upgradeableIds[randInt(0, upgradeableIds.length - 1)];
         targetFriend = FRIENDS.find(f => f.id === chosenId);
         const entry = state.unlocked[chosenId];
@@ -1652,13 +1681,12 @@
         titleText = `${tierInfo.label} ${targetFriend.name}!`;
         bioText = `${targetFriend.name} is gegroeid naar ${tierInfo.label}! ${newHatEarned ? `Nieuw hoedje: ${newHatEarned.icon} ${newHatEarned.name}!` : targetFriend.bio}`;
       } else {
-        // Alles op maximaal Regenboog niveau: blijft feestelijke sterren + hoedjes wisselen geven
         targetFriend = FRIENDS.find(f => f.id === state.activeBuddyId) || FRIENDS[0];
         if (newHatEarned) state.unlocked[targetFriend.id].hat = newHatEarned.id;
         badgeText = `🌈 Regenboog Kampioen • ${state.totalStars} ⭐`;
         titleText = `${targetFriend.name} is supertrots!`;
         bioText = newHatEarned
-          ? `Je hebt een nieuw hoedje gevonden: ${newHatEarned.icon} ${newHatEarned.name}!`
+          ? `Nieuw hoedje gevonden: ${newHatEarned.icon} ${newHatEarned.name}!`
           : `Al jouw 50 vriendjes stralen in Regenboog-kleuren!`;
       }
 
@@ -1674,7 +1702,7 @@
     }
 
     /* ==========================================================================
-       8. VERZAMELBOEK RENDERING (5 TABBLADEN VAN 10 VRIENDJES)
+       8. VERZAMELBOEK RENDERING (5 VASTE WERELD-TABBLADEN, SCROLLBARE LIJST)
        ========================================================================== */
     function renderStickerBook() {
       const unlockedCount = Object.keys(state.unlocked).length;
@@ -1687,7 +1715,6 @@
       document.getElementById('activeBuddyHatTitle').textContent =
         `${activeFriend.name}: ${currentHatObj.icon || '🙂'} ${currentHatObj.name}`;
 
-      // Tabbladen
       const tabsEl = document.getElementById('worldTabs');
       tabsEl.innerHTML = '';
       WORLDS.forEach(w => {
@@ -1699,12 +1726,12 @@
         tab.addEventListener('click', () => {
           audio.tap();
           activeWorldTab = w.id;
+          document.getElementById('bookScrollArea').scrollTop = 0;
           renderStickerBook();
         });
         tabsEl.appendChild(tab);
       });
 
-      // Vriendjes in gekozen wereld
       const grid = document.getElementById('stickerGrid');
       grid.innerHTML = '';
       const visibleFriends = FRIENDS.filter(f => f.world === activeWorldTab);
@@ -1722,7 +1749,7 @@
           card.innerHTML = `
             ${renderBuddyAvatarHTML(friend.id)}
             <div class="sticker-name">${friend.name}</div>
-            <div class="sticker-tier-label">${tierInfo.badge} ${tierInfo.label} ${isSelected ? '• Actief' : ''}</div>
+            <div class="sticker-tier-label">${tierInfo.badge} ${tierInfo.label} ${isSelected ? '• Maatje' : ''}</div>
             <div class="sticker-bio-mini">${friend.bio}</div>
           `;
           card.addEventListener('click', () => {
@@ -1734,7 +1761,7 @@
           });
         } else {
           card.innerHTML = `
-            <div class="buddy-avatar tier-1" style="background:#EAE5D9; color:#8C96A6; font-size:1.7rem;">❓</div>
+            <div class="buddy-avatar tier-1" style="background:#EAE5D9; color:#8C96A6; font-size:1.5rem;">❓</div>
             <div class="sticker-name">Vriendje #${friend.id}</div>
             <div class="sticker-tier-label">5 sterren voor cadeautje</div>
           `;
@@ -1791,7 +1818,6 @@
       showScreen('home');
     });
 
-    // Hoedje wisselen voor het huidige maatje
     document.getElementById('cycleHatBtn').addEventListener('click', () => {
       audio.tap();
       const entry = state.unlocked[state.activeBuddyId];
@@ -1804,7 +1830,7 @@
       renderStickerBook();
     });
 
-    // Ouder-reset: 3 seconden ingedrukt houden (werkt met muis én touch op iPad/telefoon)
+    // Ouder-reset: 3 seconden ingedrukt houden
     const holdResetBtn = document.getElementById('holdResetBtn');
     const holdResetProgress = document.getElementById('holdResetProgress');
     const holdResetLabel = document.getElementById('holdResetLabel');
@@ -1836,7 +1862,7 @@
         holdResetProgress.style.width = '0%';
         holdResetLabel.textContent = '✅ Voortgang is gereset!';
         setTimeout(() => {
-          holdResetLabel.textContent = '🔒 Ouders: houd 3 sec ingedrukt om opnieuw te beginnen';
+          holdResetLabel.textContent = '🔒 Ouders: houd 3 sec ingedrukt om te resetten';
         }, 2000);
       }, HOLD_DURATION);
     }
@@ -1851,7 +1877,7 @@
         holdAnimFrame = null;
       }
       holdResetProgress.style.width = '0%';
-      holdResetLabel.textContent = '🔒 Ouders: houd 3 sec ingedrukt om opnieuw te beginnen';
+      holdResetLabel.textContent = '🔒 Ouders: houd 3 sec ingedrukt om te resetten';
     }
 
     holdResetBtn.addEventListener('mousedown', startHoldReset);
