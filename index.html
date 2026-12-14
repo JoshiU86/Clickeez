@@ -1,285 +1,1869 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff0f6" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#1d1230" media="(prefers-color-scheme:dark)">
-<title>Clickeez Spel</title>
-<style>
-:root{--bg:#fff0f6;--bg2:#ffe0ef;--fg:#3b2250;--card:#fff;--muted:#8d7aa0;--accent:#ff5c9d;--sh:rgba(80,30,90,.28);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1230;--bg2:#2d1a4a;--fg:#fbe9ff;--card:#3a2557;--muted:#a591c0;--accent:#ff7ab0;--sh:rgba(0,0,0,.5);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1d1230;--bg2:#2d1a4a;--fg:#fbe9ff;--card:#3a2557;--muted:#a591c0;--accent:#ff7ab0;--sh:rgba(0,0,0,.5);color-scheme:dark}
-:root{--W:min(100vw,calc(100dvh*.5625));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;background:linear-gradient(var(--bg),var(--bg2));overscroll-behavior:none}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;width:var(--W);height:100%;display:flex;flex-direction:column;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--fg);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overflow:hidden}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#hud{display:flex;gap:8px;justify-content:center;padding:10px}
-.pill{background:var(--card);color:var(--fg);border:0;border-radius:20px;padding:6px 14px;font:800 18px inherit;font-family:inherit;box-shadow:0 2px 6px var(--sh)}
-#main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px 12px 16px}
-.c{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
-.big{font-size:24px;font-weight:800;margin:0}.muted{color:var(--muted);font-size:16px;margin:0;text-align:center}
-.row{display:flex;gap:10px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
-.btn{font:800 18px inherit;font-family:inherit;border:0;border-radius:20px;padding:14px 22px;background:var(--accent);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22)}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}.btn.alt{background:#8a6bff}.btn.sm{padding:8px 14px;font-size:14px;border-radius:14px}
-select{font:700 16px inherit;font-family:inherit;border-radius:14px;border:2px solid var(--muted);padding:10px;background:var(--card);color:var(--fg)}
-.key{position:relative;width:var(--s);height:var(--s);margin-bottom:calc(var(--s)*.06);transition:transform .05s}
-.key svg,.sl svg{width:100%;height:100%;display:block;pointer-events:none}
-.key.q{background:linear-gradient(145deg,#cbb8ee,#9d84d6);border-radius:22%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*.5);color:#fff;font-weight:900;box-shadow:0 calc(var(--s)*.07) 0 rgba(60,20,80,.45);animation:wig 1.4s infinite}
-@keyframes wig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-.r1 svg{filter:drop-shadow(0 0 3px #7fd8ff)}.r2 svg{filter:drop-shadow(0 0 4px #c58bff)}
-.r3 svg{animation:rb 3s linear infinite}@keyframes rb{from{filter:drop-shadow(0 0 5px #f0f) hue-rotate(0)}to{filter:drop-shadow(0 0 5px #f0f) hue-rotate(360deg)}}
-.r4 svg{animation:gd 1.5s infinite}@keyframes gd{50%{filter:drop-shadow(0 0 9px #ffc933) brightness(1.15)}}
-.pack{position:relative;width:min(50vw,200px);aspect-ratio:3/4;border-radius:18px;background:linear-gradient(160deg,#ff8fb8,#ffb86b 50%,#7ee0c3);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 18px var(--sh);animation:bob 2s ease-in-out infinite;cursor:pointer}
-.pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 6px,transparent 6px 12px)}
-.pack::before{top:0;border-radius:18px 18px 0 0}.pack::after{bottom:0;border-radius:0 0 18px 18px}
-.pack i{font-style:normal;font-weight:900;letter-spacing:2px;font-size:16px}.pack b{font-size:76px;line-height:1.1}.pack small{font-size:14px;font-weight:700}
-.pack s{position:absolute;top:-10px;right:-10px;background:var(--accent);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;text-decoration:none;font-weight:900;font-size:18px;text-shadow:none}
-.pack.shake{animation:shk .25s infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}@keyframes shk{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
-.cell{display:flex;flex-direction:column;align-items:center;gap:3px;width:min(26vw,118px);cursor:pointer}
-.cell.n{animation:pop .35s}
-@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.15)}}
-.cell b{font-size:13px;line-height:1.1}.cell em{font-style:normal;font-weight:800;font-size:13px;color:var(--accent)}.cell small{font-size:12px;color:var(--muted);font-weight:700}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}
-.chip{flex:0 0 auto;border:0;border-radius:16px;background:var(--card);color:var(--fg);font:800 22px inherit;font-family:inherit;padding:6px 10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 5px var(--sh)}
-.chip small{font-size:11px;color:var(--muted)}.chip.on{outline:3px solid var(--accent)}
-.ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;font-weight:800;font-size:15px}.arr{border:0;border-radius:50%;width:38px;height:38px;font-size:18px;background:var(--card);color:var(--fg);box-shadow:0 2px 5px var(--sh)}.sph{display:flex;align-items:center;gap:4px;margin-left:4px}.sph .sl{--sz:40px}.mk{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#cbb8ee,#9d84d6);color:#fff;display:grid;place-items:center;font-size:20px}
-.bd{--sz:max(22px,min(calc((var(--W) - 16px)/6.18),calc((100dvh - 250px)/7.3)));position:relative;margin:0 auto;width:calc(var(--sz)*6.18);padding:calc(var(--sz)*.35);border-radius:calc(var(--sz)*.7);background:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.6px) 0 0/13px 13px,radial-gradient(circle at 15% 10%,rgba(255,255,255,.4),transparent 45%),linear-gradient(135deg,hsl(var(--h) 70% 66%),hsl(var(--h) 65% 46%));box-shadow:inset 0 0 0 4px rgba(255,255,255,.4),0 8px 20px var(--sh)}
-.gr{display:grid;grid-template-columns:repeat(5,var(--sz));gap:calc(var(--sz)*.12)}
-.sl{position:relative;width:var(--sz);height:var(--sz);display:grid;place-items:center}
-.sl svg{transition:transform .05s}.sl.down svg{transform:translateY(8%) scale(.95)}
-.sl.e{background:rgba(255,255,255,.16);border-radius:22%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 3px 8px rgba(0,40,80,.25);font-size:calc(var(--sz)*.4);color:#fff;opacity:.55}
-.sl u{position:absolute;bottom:-3%;right:-3%;text-decoration:none;font-weight:800;font-size:calc(var(--sz)*.26);background:var(--card);color:var(--fg);border-radius:10px;padding:0 4px;box-shadow:0 1px 3px var(--sh)}
-.sb{margin-top:calc(var(--sz)*.14);height:calc(var(--sz)*.7);border-radius:calc(var(--sz)*.25);background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;font-weight:800;font-size:calc(var(--sz)*.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
-.col-wrap{display:flex;flex-direction:column;gap:10px;max-width:680px;margin:0 auto}
-.col-hd{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 2px 6px var(--sh);display:flex;flex-direction:column;gap:8px}
-.col-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800}
-.bar{height:10px;border-radius:99px;background:rgba(141,122,160,.22);overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
-.col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.col-th{background:var(--card);color:var(--fg);border-radius:14px;padding:10px;box-shadow:0 2px 5px var(--sh);display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid transparent;font-family:inherit}
-.col-th.on{border-color:var(--accent)}
-.col-th-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px}
-.col-th small{color:var(--muted);font-weight:700;font-size:12px}
-.col-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--card);border-radius:16px;padding:10px;box-shadow:0 2px 6px var(--sh)}
-.mini-k{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;position:relative;background:rgba(141,122,160,.14);color:var(--muted);font-weight:800;font-size:12px}
-.mini-k.own{background:rgba(255,92,157,.12);cursor:pointer}
-.mini-k svg{width:88%;height:88%}
-.mini-k b{position:absolute;bottom:1px;right:3px;font-size:10px;color:var(--fg)}
-.bk{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 2px 6px var(--sh);margin-bottom:12px}
-.bk summary{font-weight:800;cursor:pointer}
-.bk textarea{display:block;width:100%;font:12px monospace;border-radius:10px;border:2px solid var(--muted);background:var(--bg);color:var(--fg);margin:8px 0;padding:6px;user-select:text;-webkit-user-select:text;touch-action:auto}
-#nav{display:flex;gap:6px;padding:8px 10px}
-#nav button{flex:1;border:0;border-radius:16px;padding:8px 2px;background:transparent;color:var(--muted);font:800 12px inherit;font-family:inherit}
-#nav button span{display:block;font-size:24px}#nav button.on{background:var(--card);color:var(--fg);box-shadow:0 2px 6px var(--sh)}
-#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:18px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;max-width:88vw;text-align:center;z-index:9}
-#toast.on{opacity:1;transform:translate(-50%,0)}
-.fl{position:fixed;font-weight:900;font-size:20px;color:var(--accent);pointer-events:none;animation:up .9s forwards;transform:translateX(-50%);text-shadow:0 1px 3px var(--sh);white-space:nowrap;z-index:9}
-@keyframes up{to{transform:translate(-50%,-70px);opacity:0}}
-.p{position:fixed;left:50%;top:42%;font-size:28px;pointer-events:none;animation:pf 1.2s forwards;z-index:9}
-@keyframes pf{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
-.pack.gold{background:linear-gradient(160deg,#ffe066,#ffb300 55%,#ff8f00)}
-.btn.gold{background:linear-gradient(160deg,#ffd54a,#ff9800);color:#5a3200}
-#md{position:fixed;inset:0;background:rgba(20,5,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-#md.on{display:flex}
-.mc{background:var(--card);border-radius:24px;padding:22px 18px;width:min(92vw,400px);text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:pop .35s}
-.days{display:flex;gap:5px;justify-content:center}
-.day{width:12.5%;max-width:46px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(141,122,160,.2);font-weight:800;font-size:14px}
-.day.on{background:var(--accent);color:#fff}.day.now{outline:3px solid #ffc933;background:var(--accent);color:#fff}
-.mis{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 2px 6px var(--sh);display:flex;flex-direction:column;gap:8px;text-align:left}
-.mis-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:15px}
-#nav button{position:relative}.dot{position:absolute;top:4px;right:calc(50% - 24px);width:13px;height:13px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px var(--card)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>RekenVriendje - Groep 4</title>
+  <style>
+    /* ==========================================================================
+       1. RUSTIG & AUTISME/ADHD-VRIENDELIJK KLEURENPALET
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F2EEE6;
+      --text-main: #2D3748;
+      --text-muted: #5C677D;
+
+      --sage: #6AA882;
+      --sage-dark: #4F8A66;
+      --sage-light: #E8F3EE;
+
+      --sky: #6BA3BE;
+      --sky-dark: #4E849E;
+      --sky-light: #E7F2F7;
+
+      --ochre: #DF9E58;
+      --ochre-dark: #BF7E38;
+      --ochre-light: #FCF1E3;
+
+      --lavender: #9A8CC6;
+      --lavender-light: #EFEBF8;
+
+      --amber-soft: #F3B36B;
+      --amber-bg: #FFF7EC;
+
+      /* Evolutie Tiers */
+      --tier-normal: #E5DFD2;
+      --tier-silver: #B8C4D0;
+      --tier-gold: #E6B84C;
+
+      --shadow-soft: 0 6px 18px rgba(45, 55, 72, 0.06);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top, 12px) 16px env(safe-area-inset-bottom, 18px) 16px;
+    }
+
+    /* ==========================================================================
+       2. TOPBALK
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0 12px 0;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      cursor: pointer;
+      border: 2px solid #ECE7DC;
+      transition: transform 0.14s ease;
+    }
+
+    .brand-pill:active {
+      transform: scale(0.97);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 50px;
+      height: 50px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 2px solid #E5DFD2;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #E5DFD2;
+      transition: transform 0.12s ease;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #E5DFD2;
+    }
+
+    .icon-btn.collection-pill {
+      background: var(--ochre-light);
+      border-color: var(--ochre);
+      color: var(--ochre-dark);
+    }
+
+    /* ==========================================================================
+       3. SCHERMEN
+       ========================================================================== */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      animation: gentleFade 0.25s ease-out;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes gentleFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. VRIENDJE AVATAR MET TIER-GLANS & HOEDJE
+       ========================================================================== */
+    .buddy-avatar {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 3px solid var(--tier-normal);
+      font-size: 2.3rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .buddy-avatar.size-sm {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      font-size: 1.85rem;
+    }
+
+    .buddy-avatar.size-lg {
+      width: 126px;
+      height: 126px;
+      border-radius: 34px;
+      font-size: 4.3rem;
+      border-width: 5px;
+    }
+
+    /* Tier stijlen: Normaal, Zilver, Goud, Regenboog */
+    .buddy-avatar.tier-1 {
+      border-color: var(--tier-normal);
+      background: #FFFFFF;
+    }
+
+    .buddy-avatar.tier-2 {
+      border-color: var(--tier-silver);
+      background: linear-gradient(135deg, #FFFFFF 0%, #EDF2F7 100%);
+      box-shadow: 0 4px 12px rgba(160, 174, 192, 0.35);
+    }
+
+    .buddy-avatar.tier-3 {
+      border-color: var(--tier-gold);
+      background: linear-gradient(135deg, #FFFDF5 0%, #FEF3C7 100%);
+      box-shadow: 0 4px 14px rgba(230, 184, 76, 0.38);
+    }
+
+    .buddy-avatar.tier-4 {
+      border: 4px solid transparent;
+      background:
+        linear-gradient(135deg, #FFF9FB 0%, #F2F9FF 50%, #F4FBF6 100%) padding-box,
+        linear-gradient(135deg, #F6AD55, #F687B3, #9F7AEA, #63B3ED, #68D391) border-box;
+      box-shadow: 0 6px 18px rgba(159, 122, 234, 0.28);
+    }
+
+    .buddy-hat {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.35rem;
+      line-height: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+    }
+
+    .buddy-avatar.size-sm .buddy-hat {
+      top: -10px;
+      font-size: 1.05rem;
+    }
+
+    .buddy-avatar.size-lg .buddy-hat {
+      top: -22px;
+      font-size: 2.3rem;
+    }
+
+    .buddy-tier-badge {
+      position: absolute;
+      bottom: -7px;
+      right: -7px;
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1.5px solid #E2E8F0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    /* ==========================================================================
+       5. STARTSCHERM
+       ========================================================================== */
+    .welcome-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #ECE7DC;
+    }
+
+    .welcome-text h1 {
+      margin: 0 0 4px 0;
+      font-size: clamp(1.35rem, 3.4vw, 1.7rem);
+    }
+
+    .welcome-text p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .active-buddy-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--sage-light);
+      padding: 12px 14px 8px 14px;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      min-width: 96px;
+      border: 2px solid #D0E6DA;
+    }
+
+    .active-buddy-card span {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--sage-dark);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+
+    @media (max-width: 540px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cat-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 2px solid #E8E2D5;
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      min-height: 82px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #E2DCD0;
+      transition: transform 0.13s ease;
+    }
+
+    .cat-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #E2DCD0;
+    }
+
+    .cat-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+    }
+
+    .cat-info h2 {
+      margin: 0 0 4px 0;
+      font-size: 1.15rem;
+    }
+
+    .cat-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. SPEELSCHERM (MICRO-DOEL VAN 5 STERREN)
+       ========================================================================== */
+    .progress-header {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #ECE7DC;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .star-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-slot {
+      height: 36px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      border: 2px solid transparent;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .star-slot.filled {
+      background: var(--ochre-light);
+      border-color: var(--ochre);
+      transform: scale(1.04);
+    }
+
+    .star-slot.current {
+      background: var(--sky-light);
+      border-color: var(--sky);
+    }
+
+    .chest-goal {
+      font-size: 1.55rem;
+      padding-left: 4px;
+    }
+
+    .buddy-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--sky-light);
+      border: 2px solid #D1E5F0;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .buddy-speech {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .hint-toggle-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--sky);
+      color: var(--sky-dark);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-height: 48px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #C4DFEC;
+    }
+
+    .hint-toggle-btn:active {
+      transform: translateY(2px);
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #ECE7DC;
+      margin-bottom: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .question-sublabel {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .question-text {
+      font-size: clamp(2.3rem, 6.8vw, 3.7rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    /* Visuele Hulpblokjes */
+    .visual-helper-area {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .visual-helper-area.visible {
+      display: block;
+      animation: gentleFade 0.25s ease-out;
+    }
+
+    .helper-caption {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .blocks-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 22px);
+      grid-template-rows: repeat(2, 22px);
+      gap: 4px;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 10px;
+      border: 2px solid #DCD5C7;
+    }
+
+    .block-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #ECE7DC;
+    }
+
+    .block-dot.filled-a {
+      background: var(--sky);
+    }
+
+    .block-dot.filled-b {
+      background: var(--ochre);
+    }
+
+    .block-dot.crossed {
+      background: #CBD5E0;
+      opacity: 0.4;
+    }
+
+    .group-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 110px;
+      gap: 4px;
+      background: #FFFFFF;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid #DCD5C7;
+      justify-content: center;
+    }
+
+    /* Antwoordknoppen */
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .answer-btn {
+      min-height: 76px;
+      border-radius: var(--radius-xl);
+      border: 3px solid #E2DDD2;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #DFD9CC;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .answer-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #DFD9CC;
+    }
+
+    /* Zachte faalangst-vrije feedback bij fout antwoord */
+    .answer-btn.gentle-wrong {
+      background: var(--amber-bg);
+      border-color: var(--amber-soft);
+      color: #9C7444;
+      box-shadow: none;
+      transform: translateY(3px);
+      opacity: 0.72;
+      cursor: default;
+      animation: softWobble 0.32s ease;
+    }
+
+    .answer-btn.gentle-correct {
+      background: var(--sage);
+      border-color: var(--sage-dark);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 var(--sage-dark);
+      transform: scale(1.03);
+    }
+
+    @keyframes softWobble {
+      0%, 100% { transform: translateX(0) translateY(3px); }
+      25% { transform: translateX(-5px) translateY(3px); }
+      75% { transform: translateX(5px) translateY(3px); }
+    }
+
+    /* ==========================================================================
+       7. CADEAUTJE / BELONINGSSCHERM
+       ========================================================================== */
+    .reward-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #ECE7DC;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reward-badge {
+      background: var(--ochre-light);
+      color: var(--ochre-dark);
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .reward-stage {
+      padding: 18px 0 6px 0;
+      animation: floatGentle 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .reward-bio {
+      background: var(--bg-soft);
+      padding: 10px 16px;
+      border-radius: var(--radius-lg);
+      font-size: 0.98rem;
+      color: var(--text-main);
+      font-weight: 600;
+      max-width: 400px;
+    }
+
+    .primary-cta {
+      width: 100%;
+      max-width: 360px;
+      min-height: 62px;
+      border-radius: var(--radius-xl);
+      border: none;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--sage-dark);
+    }
+
+    .primary-cta:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--sage-dark);
+    }
+
+    .secondary-cta {
+      width: 100%;
+      max-width: 360px;
+      min-height: 52px;
+      border-radius: var(--radius-lg);
+      border: 2px solid #DCD6C8;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       8. VERZAMELBOEK (50 VRIENDJES IN 5 RUSTIGE WERELD-TABBLADEN)
+       ========================================================================== */
+    .world-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .world-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .world-tab {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 2px solid #E5DFD2;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .world-tab.active {
+      background: var(--sage);
+      border-color: var(--sage-dark);
+      color: #FFFFFF;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+
+    .sticker-item {
+      background: var(--bg-card);
+      border: 2px solid #E8E2D5;
+      border-radius: var(--radius-lg);
+      padding: 18px 10px 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.14s ease;
+    }
+
+    .sticker-item.unlocked:active {
+      transform: scale(0.97);
+    }
+
+    .sticker-item.selected-buddy {
+      border-color: var(--sage);
+      background: var(--sage-light);
+    }
+
+    .sticker-item.locked {
+      opacity: 0.62;
+      background: var(--bg-soft);
+      cursor: default;
+    }
+
+    .sticker-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .sticker-tier-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text-muted);
+    }
+
+    .sticker-bio-mini {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+
+    /* Hoedje wisselaar bij actief maatje in het boek */
+    .hat-selector-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--ochre-light);
+      border: 2px solid #F0D6B5;
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Ouder reset balk onderaan verzamelboek (3 sec ingedrukt houden) */
+    .parent-reset-zone {
+      margin-top: auto;
+      padding: 16px 0 8px 0;
+      text-align: center;
+    }
+
+    .hold-reset-btn {
+      background: transparent;
+      border: 1.5px dashed #CBD5E0;
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hold-reset-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(223, 158, 88, 0.25);
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body>
-<div id="hud"></div><div id="main"></div><div id="nav"></div><div id="toast" role="status" aria-live="polite"></div><div id="md"></div>
-<script>
-const SK='clickeez-v3',DK='#3b2250',NPT=125,SOPH=3000,N=3001,V=2;
-const ADJ=('Lieve,Blije,Slimme,Stoute,Zoete,Dappere,Slaperige,Gekke,Zachte,Snelle,Stille,Grappige,Knuffelige,Kleine,Grote,Glimmende,Vrolijke,Rustige,Gele,Gouden,Verlegen,Sterke,Stoere,Dromerige,Pluizige,'+
-'Blauwe,Rode,Groene,Roze,Paarse,Oranje,Witte,Zilveren,Bronzen,Glanzende,Sprankelende,Flonkerende,Schitterende,Twinkelende,Stralende,Wollige,Zijdeachtige,Fluweelachtige,Satijnen,Kartonnen,Houten,Stenen,Glazen,Metalen,Papieren,'+
-'Zonnige,Zomerse,Winterse,Herfstige,Wolkige,Mistige,Windige,Stormachtige,Donderende,Regenboogige,Kleurige,Gestippelde,Gestreepte,Geruite,Geblokte,Suikerzoete,Honingzoete,Chocoladeachtige,Aardbeienachtige,Vanilleachtige,Krokante,Sappige,Donsachtige,Bubbelende,Bruisende,'+
-'Piepende,Zoemende,Rinkelende,Tinkelende,Trommelende,Zingende,Dansende,Hippende,Springende,Huppelende,Zwevende,Vliegende,Zwemmende,Kruipende,Wandelende,Rennende,Rollende,Draaiende,Tollende,Duikelende,Wiebelende,Schuddende,Trillende,Bibberende,Gapende,'+
-'Nieuwsgierige,Verbaasde,Verwonderde,Ondeugende,Plagerige,Gehoorzame,Eigenwijze,Koppige,Handige,Knappe,Prachtige,IJverige,Vlotte,Vinnige,Flinke,Pittige,Zalige,Heerlijke,Lieflijke,Snoezige,Vertederende,Aandoenlijke,Vriendelijke,Hartelijke,Warme').split(',');
-const TH=[['🍓','Aardbeien',345,'Aardbei,Framboos,Kers,Taartje,Jam'],['🌷','Tuin',120,'Tulp,Slak,Bij,Madelief,Vlinder'],['🌙','Sterrenhemel',255,'Maan,Ster,Komeet,Wolkje,Planeet'],['🫧','Zeepbellen',195,'Bel,Schuim,Badeend,Spons,Druppel'],['🍬','Snoepwinkel',320,'Drop,Lolly,Toffee,Gummie,Koekje'],['🍦','IJsjes',30,'Hoorntje,Ijsbol,Wafel,Raket,Sorbet'],['🦖','Dino’s',100,'Dino,Ei,Botje,Vulkaan,Varen'],['🦄','Eenhoorns',290,'Eenhoorn,Hoorn,Manen,Glitter,Pony'],['🌲','Bos',140,'Eekhoorn,Uil,Paddenstoel,Vos,Dennenappel'],['🐠','Oceaan',200,'Visje,Krab,Octopus,Schelp,Zeester'],['🚀','Ruimte',235,'Raket,Alien,Astronaut,Robot,Maanrots'],['🧁','Bakkerij',20,'Cupcake,Donut,Broodje,Taart,Pannenkoek'],['🐮','Boerderij',80,'Koe,Kip,Varken,Paard,Lammetje'],['🎉','Feestje',340,'Ballon,Slinger,Hoedje,Cadeau,Confetti'],['❄️','Winter',205,'Sneeuwman,Ijsbeer,Muts,Pinguïn,Kristal'],['☀️','Zomer',48,'Zon,Strand,Zonnebril,Watermeloen,Parasol'],['🌈','Regenboog',170,'Kleurtje,Regenboog,Boog,Stipje,Wolk'],['✨','Magie',275,'Toverstaf,Spreuk,Tovenaar,Toverdrank,Glinster'],['🍕','Pizza',12,'Pizza,Pasta,Kaas,Tomaat,Frietje'],['🎵','Muziek',260,'Noot,Gitaar,Trommel,Fluit,Microfoon'],['🏰','Sprookjes',310,'Prinses,Kasteel,Draak,Kikker,Kroon'],['🦁','Dierentuin',38,'Leeuw,Aap,Giraf,Olifant,Panda'],['🎃','Halloween',25,'Pompoen,Spookje,Vleermuis,Spin,Kat'],['🎄','Kerst',130,'Boom,Rendier,Kerstbal,Engel,Sneeuwvlok']].map(t=>{t[3]=t[3].split(',');return t});
-const RN=['Normaal','Rare','Super','Mega','Sophie'],CPC=[1,2,4,10,50],DUP=[2,5,15,40,500],WSTEP=NPT/5;
-const MQ=[['click','Klik 40 keer op de toetsen',40,{c:15}],['click','Klik 100 keer op de toetsen',100,{c:35}],['open','Open 2 pakjes',2,{p:1}],['new','Vind 3 nieuwe Clickeez',3,{c:25}],['rare','Vind een Rare of beter',1,{c:30}]];
-const MS=[[10,{p:1}],[25,{p:2}],[50,{p:3,c:50}],[100,{p:5,c:100}],[200,{p:8,c:200}],[300,{p:10,c:300}],[400,{p:15,c:400}],[500,{p:20,c:500}],[600,{g:1,c:1000}]];
-function rng(s){let a=(s*2654435761+12345)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const RA=new Uint8Array(NPT*TH.length),LST=[];
-TH.forEach((t,ti)=>{const g=rng(1000+ti),a=[];for(let i=0;i<75;i++)a.push(0);for(let i=0;i<30;i++)a.push(1);for(let i=0;i<15;i++)a.push(2);for(let i=0;i<5;i++)a.push(3);for(let i=a.length-1;i>0;i--){const j=g()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}LST[ti]=[[],[],[],[]];a.forEach((r,v)=>{RA[ti*NPT+v]=r;LST[ti][r].push(ti*NPT+v)})});
-const RAR=i=>i===SOPH?4:RA[i],NM=i=>i===SOPH?'Sophie Clickeez':ADJ[i%NPT]+' '+TH[i/NPT|0][3][(i%NPT)/WSTEP|0];
-const SC=new Map();
-function svg(id){
- if(SC.has(id))return SC.get(id);
- const r=RAR(id),g=rng(id*7+3),so=id===SOPH,ti=so?0:id/NPT|0;
- const h=so?335:(TH[ti][2]+g()*36-18+360)%360,b=so?'#ff9ccb':`hsl(${h} 75% 72%)`,d=so?'#e0589a':`hsl(${h} 55% 46%)`,e=so?'#ff6fb0':`hsl(${h} 65% 60%)`,ac=so?'#ffc933':`hsl(${(h+180)%360} 80% 62%)`;
- const ey=so?4:g()*6|0,mo=so?3:g()*5|0,ea=so||r>=3?0:g()*6|0,pt=g()*3|0;
- const eye=x=>[`<circle cx="${x}" cy="44" r="5.5" fill="${DK}"/><circle cx="${x-1.6}" cy="42" r="1.8" fill="#fff"/>`,`<path d="M${x-6} 47Q${x} 38 ${x+6} 47" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,`<circle cx="${x}" cy="44" r="7" fill="${DK}"/><circle cx="${x-2}" cy="41.5" r="2.4" fill="#fff"/><circle cx="${x+2.5}" cy="47" r="1.2" fill="#fff"/>`,`<path d="M${x-6} 43Q${x} 49 ${x+6} 43" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,`<text x="${x}" y="50" font-size="15" text-anchor="middle" fill="${r==4?'#ffc933':DK}">★</text>`,`<ellipse cx="${x}" cy="44" rx="4" ry="6.5" fill="${DK}"/><circle cx="${x-1}" cy="41" r="1.6" fill="#fff"/>`][ey];
- const st=`stroke="${DK}" stroke-width="2.6" fill="none" stroke-linecap="round"`;
- const mouth=[`<path d="M44 59Q50 66 56 59" ${st}/>`,'<ellipse cx="50" cy="62" rx="4" ry="5" fill="#c2415d"/>',`<path d="M43 59Q46.5 65 50 59Q53.5 65 57 59" ${st}/>`,'<path d="M43 58Q50 68 57 58Z" fill="#c2415d"/><ellipse cx="50" cy="63.5" rx="3" ry="2" fill="#ff8aa8"/>',`<path d="M46 61H54" ${st}/>`][mo];
- const ears=['',`<circle cx="22" cy="10" r="10" fill="${e}"/><circle cx="78" cy="10" r="10" fill="${e}"/>`,`<polygon points="12,22 14,-4 38,10" fill="${e}"/><polygon points="88,22 86,-4 62,10" fill="${e}"/>`,`<ellipse cx="30" cy="-2" rx="7" ry="16" fill="${e}"/><ellipse cx="70" cy="-2" rx="7" ry="16" fill="${e}"/>`,`<path d="M34 8L28-6M66 8L72-6" stroke="${d}" stroke-width="3"/><circle cx="28" cy="-7" r="4" fill="${ac}"/><circle cx="72" cy="-7" r="4" fill="${ac}"/>`,''][ea];
- const bow=ea==5?`<polygon points="50,8 33,-3 33,19" fill="${ac}"/><polygon points="50,8 67,-3 67,19" fill="${ac}"/><circle cx="50" cy="8" r="4.5" fill="${d}"/>`:'';
- const pat=[ '','<g fill="#fff" opacity=".35"><circle cx="20" cy="22" r="3"/><circle cx="80" cy="20" r="3"/><circle cx="22" cy="74" r="2.5"/></g>','<g fill="#fff" opacity=".4" font-size="9"><text x="16" y="26">♥</text><text x="76" y="26">♥</text></g>'][so?2:pt];
- const stk=so?'':`<text x="80" y="78" font-size="14" text-anchor="middle">${TH[ti][0]}</text>`;
- const deco=[ '','<text x="12" y="10" font-size="12" fill="#fff">✦</text><text x="88" y="34" font-size="10" fill="#fff">✦</text>','<text x="84" y="14" font-size="20" fill="#ffc933" stroke="#fff" stroke-width=".8" text-anchor="middle">★</text>','<text x="50" y="2" font-size="22" text-anchor="middle">👑</text>','<text x="50" y="2" font-size="22" text-anchor="middle">👑</text><rect x="22" y="70" width="56" height="14" rx="7" fill="#ffc933"/><text x="50" y="80.5" font-size="9.5" font-weight="900" text-anchor="middle" fill="#7a3b00">Sophie</text>'][r];
- const s=`<svg viewBox="0 -16 100 116" xmlns="http://www.w3.org/2000/svg">${ears}<rect x="6" y="14" width="88" height="82" rx="22" fill="${d}"/><rect x="6" y="6" width="88" height="82" rx="22" fill="${b}"/><rect x="13" y="13" width="74" height="68" rx="16" fill="#fff" opacity=".28"/>${pat}${eye(36)}${eye(64)}<circle cx="26" cy="56" r="5" fill="#ff7aa8" opacity=".5"/><circle cx="74" cy="56" r="5" fill="#ff7aa8" opacity=".5"/>${mouth}${stk}${bow}${deco}</svg>`;
- SC.set(id,s);return s}
-const $=id=>document.getElementById(id);
-const today=()=>{try{return new Date().toLocaleDateString('sv')}catch(e){return''}};
-const okId=id=>(id>=0&&id<NPT*TH.length)||id===SOPH;
-const remapId=id=>id===600?SOPH:(id/25|0)*NPT+(id%25);
-function load(){const d={coins:20,packs:5,clicks:0,owned:{},th:0,daily:'',mute:0,done:{},gold:0,sw:0,st:0,q:null,ms:{},nt:{},tut:0,v:V};try{const o=Object.assign(d,JSON.parse(localStorage.getItem(SK)||'{}'));['coins','packs','clicks','gold','sw','st','mute','tut','th'].forEach(k=>{o[k]=o[k]|0});if(typeof o.daily!=='string')o.daily='';if(!o.done||typeof o.done!=='object')o.done={};if(!o.ms||typeof o.ms!=='object')o.ms={};if(!o.nt||typeof o.nt!=='object')o.nt={};if(!o.q||typeof o.q!=='object'||!Array.isArray(o.q.ids)||!o.q.p)o.q=null;
- const ids=Object.keys(o.owned).map(Number).filter(x=>x>=0);
- if(o.v!==V&&ids.length&&Math.max(...ids)<=600){const m={};for(const k in o.owned){const id=+k,c=o.owned[k]|0,nid=remapId(id);if(c>0&&okId(nid))m[nid]=(m[nid]||0)+c}o.owned=m}
- o.v=V;
- const clean={};for(const k in o.owned){const id=+k,cnt=o.owned[k]|0;if(cnt>0&&okId(id))clean[id]=cnt}o.owned=clean;
- if(!(o.th>=0&&o.th<TH.length))o.th=0;
- if(!o.tut&&Object.keys(o.owned).length)o.tut=1;return o}catch(e){return d}}
-function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
-let S=load(),tab='ub',colFilter='all',ub=null,AC=null,MB=null,NB=null;
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
-function bus(){const a=ac();if(!a)return null;if(!MB){MB=a.createGain();MB.gain.value=.9;const c=a.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;MB.connect(c);c.connect(a.destination);const n=a.sampleRate*.3|0;NB=a.createBuffer(1,n,a.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1}return MB}
-function ns(t,ty,f,q,v,d){const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.playbackRate.value=.8+Math.random()*.4;fl.type=ty;fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(MB);s.start(t,Math.random()*.1,d+.02)}
-function th(t,f0,f1,v,d){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d*.8);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MB);o.start(t);o.stop(t+d+.02)}
-function cDown(c){if(S.mute||!bus())return;const t=AC.currentTime,r=(.93+Math.random()*.15)*(1+Math.min(c||0,14)*.012),w=S.sw|0;
- if(w==0){ns(t,'highpass',3500*r,.7,.9,.012);ns(t,'bandpass',4800*r,3,.5,.02);th(t,230*r,85*r,.9,.11);ns(t,'bandpass',750*r,1.4,.8,.09);ns(t+.012,'lowpass',1400,.5,.35,.05)}
- else if(w==1){th(t,175*r,55*r,1,.17);ns(t,'lowpass',950,.6,.7,.08);ns(t,'bandpass',2300*r,1,.3,.012)}
- else{th(t,420*r,1050*r,.7,.1);ns(t,'bandpass',3200*r,2,.25,.012);bl(1568*r,t+.03,.12,.05)}}
-function swc(){S.sw=((S.sw|0)+1)%3;save();hud();toast('Geluid: '+['Klik-klak','Thock','Pop'][S.sw]);cDown(0);setTimeout(cUp,90)}
-function bl(f,t,d,v){if(S.mute||!bus())return;[[1,1],[2.01,.35],[3.02,.15]].forEach(m=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*m[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*m[1],t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MB);o.start(t);o.stop(t+d+.05)})}
-function spk(t,n){for(let i=0;i<n;i++){bl(2200+Math.random()*2600,t+i*.055+Math.random()*.03,.28,.07);ns(t+i*.055,'highpass',7000,.5,.08,.03)}}
-function ding(){if(S.mute||!bus())return;const t=AC.currentTime;bl(1318,t,.5,.22);bl(1760,t+.09,.6,.18)}
-function wsh(t,d,up){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.loop=true;f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(up?400:5000,t);f.frequency.exponentialRampToValueAtTime(up?5000:400,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+d*.85);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(MB);s.start(t);s.stop(t+d+.05)}
-function cUp(){if(S.mute||!bus())return;const t=AC.currentTime,r=.93+Math.random()*.15,w=S.sw|0;
- if(w==0){ns(t,'highpass',4200*r,.8,.5,.01);ns(t,'bandpass',2600*r,2,.45,.02);th(t,170*r,110*r,.3,.05)}
- else if(w==1){ns(t,'bandpass',2000*r,1.2,.3,.015);th(t,130*r,90*r,.25,.06)}
- else{th(t,900*r,500*r,.25,.05)}}
-function fan(r){if(S.mute||!bus())return;const t=AC.currentTime,K=[523.25,659.25,783.99,1046.5,1318.5,1568,2093];
- if(r==0){bl(659.25,t,.5,.25);bl(987.77,t+.09,.6,.2);return}
- if(r==1){[0,1,2,3].forEach(i=>bl(K[i],t+i*.08,.6,.22));spk(t+.2,6);return}
- if(r==2){wsh(t,.35,1);[0,1,2,3,4].forEach(i=>bl(K[i],t+.3+i*.07,.8,.25));bl(K[0]/2,t+.3,1.2,.3);spk(t+.5,12);return}
- if(r==3){wsh(t,.6,1);th(t+.55,90,40,1,.5);[0,2,4,2,4,5,6].forEach((k,i)=>bl(K[k],t+.55+i*.08,1.1,.28));[0,2,4].forEach(k=>bl(K[k]/2,t+.6,1.6,.25));spk(t+.7,22);return}
- wsh(t,.8,1);th(t+.75,80,35,1,.7);[0,1,2,3,4,5,6,4,5,6].forEach((k,i)=>bl(K[k],t+.75+i*.09,1.6,.3));[0,2,4].forEach(k=>bl(K[k]/2,t+.8,2.2,.28));spk(t+.9,36)}
-function shk(){if(S.mute||!bus())return;const t=AC.currentTime;for(let i=0;i<10;i++){ns(t+i*.1,'bandpass',3000+Math.random()*4000,1.5,.35+Math.random()*.3,.06);th(t+i*.1,200+Math.random()*60,120,.08,.05)}wsh(t+.1,.9,1);ns(t+1,'highpass',2500,.5,.9,.14);ns(t+1,'bandpass',900,1,.8,.08);th(t+1,320,110,.6,.12)}
-function snd(){S.mute=S.mute?0:1;save();hud()}
-document.addEventListener('pointerdown',ac,{once:true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMd()});
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
-function burst(em,n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='p';s.textContent=em[i%em.length];s.style.setProperty('--dx',(Math.random()*320-160)+'px');s.style.setProperty('--dy',(Math.random()*-260-20)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
-function fl(el,t){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='fl';s.textContent=t;s.style.left=(r.left+r.width/2+Math.random()*40-20)+'px';s.style.top=r.top+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
-const kh=(i,s)=>`<div class="key r${RAR(i)}" style="--s:${s}">${svg(i)}</div>`;
-const qk=s=>`<div class="key q" style="--s:${s}">?</div>`;
-function hud(){$('hud').innerHTML=`<div class="pill">🪙 <b id="coins">${S.coins}</b></div><div class="pill">🎁 <b>${S.packs}</b></div><button class="pill" onclick="swc()">🎹 ${(S.sw|0)+1}</button><button class="pill" onclick="snd()">${S.mute?'🔇':'🔊'}</button>`}
-function nav(){const k=canClaim();$('nav').innerHTML=[['ub','🎁','Unboxen'],['co','⌨️','Toetsenbord'],['col','📖','Verzameling'],['mis','🎯','Missies']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}${t[0]=='mis'&&k?'<i class="dot"></i>':''}</button>`).join('')}
-function go(t){tab=t;ub=null;render()}
-function render(){hud();nav();$('main').innerHTML=tab=='ub'?vUb():tab=='col'?vCol():tab=='mis'?vMis():vCo();if(tab=='co')bindCo()}
-const PK=(c,b,on)=>`<div class="pack ${c}"${on?` role="button" tabindex="0" onclick="openPack(${on})" onkeydown="kPack(event,${on})"`:''}><i>CLICKEEZ</i><b>?</b><small>3 verrassingen</small>${b&&S.packs>0?`<s>${S.packs}</s>`:''}</div>`;
-function vUb(){
- if(!ub)return`<div class="c">${PK('',1,-1)}<p class="big">${S.packs>0?'Tik om te openen!':'Tik · 50 🪙'}</p>${S.gold>0?`<button class="btn gold" onclick="openPack(-2)">🌟 Gouden pakje (${S.gold})</button>`:''}<div class="chips" style="max-width:100%">${TH.map((t,k)=>`<button class="chip ${k==S.th?'on':''}" onclick="setTh(${k})">${t[0]}</button>`).join('')}</div><button class="btn alt" onclick="openPack(S.th)">${TH[S.th][0]} ${TH[S.th][1]}-pakje · 80 🪙</button><p class="muted">Muntjes verdien je door op het toetsenbord te klikken.</p></div>`;
- if(ub.phase=='shake')return`<div class="c">${PK('shake',0)}</div>`;
- const all=ub.items.every(x=>x.shown);
- return`<div class="c"><div class="row">${ub.items.map((x,j)=>x.shown?`<div class="cell ${x.fresh?'n':''}">${kh(x.i,'min(27vw,110px)')}<b>${NM(x.i)}</b><em>${RN[RAR(x.i)]}</em><small>${x.n?'NIEUW!':'Dubbel +'+DUP[RAR(x.i)]+' 🪙'}</small></div>`:`<div class="cell" role="button" tabindex="0" onclick="rev(${j})" onkeydown="kRev(event,${j})">${qk('min(27vw,110px)')}</div>`).join('')}</div>${all?`${S.packs>0||S.coins>=50||S.gold>0?'<button class="btn" onclick="again()">🎁 Nog een pakje!</button>':''}<button class="btn alt" onclick="go(\'co\')">⌨️ Naar het toetsenbord</button>`:'<p class="big">Tik op de toetsen!</p><button class="btn sm alt" onclick="revAll()">Alles tonen</button>'}</div>`}
-function draw(t){if(Math.random()<.001)return SOPH;const ti=t<0?Math.random()*TH.length|0:t,x=Math.random(),r=x<.04?3:x<.16?2:x<.4?1:0,l=LST[ti][r];return l[Math.random()*l.length|0]}
-function drawMin(){if(Math.random()<.001)return SOPH;const ti=Math.random()*TH.length|0,r=Math.random()<.7?2:3,l=LST[ti][r];return l[Math.random()*l.length|0]}
-function chk(){const m=[];for(let ti=0;ti<TH.length;ti++){if(S.done[ti])continue;let c=0;for(let v=0;v<NPT;v++)if(S.owned[ti*NPT+v])c++;if(c===NPT){S.done[ti]=1;S.coins+=100;m.push(TH[ti][0]+' '+TH[ti][1])}}return m}
-function openPack(t){
- if(ub)return;
- if(t===-2){if(S.gold<1){render();return}S.gold--}else if(t===-1&&S.packs>0)S.packs--;else{const c=t<0?50:80;if(S.coins<c){render();toast('Nog te weinig muntjes. Ga klikken op het toetsenbord!');return}S.coins-=c}
- if(t>=0)S.th=t;
- const items=[0,1,2].map(k=>{const i=t===-2&&k===2?drawMin():draw(t),n=!S.owned[i],r=RAR(i);S.owned[i]=(S.owned[i]||0)+1;if(!n)S.coins+=DUP[r];else qp('new');if(r>=1)qp('rare');return{i,n}});qp('open');
- const dn=chk();
- save();const me=ub={phase:'shake',items,t,dn};render();shk();
- setTimeout(()=>{if(ub===me){me.phase='reveal';render()}},1100)}
-function fx(r){fan(r);burst(r==4?['👑','💖','🌟','✨','🎉']:r>=2?['👑','✨','🌟','💛']:r?['✨','⭐']:['🎈','✨'],r==4?40:r>=2?24:r?14:8)}
-function fin(){if(!ub)return;const w=ub.items.filter(x=>x.shown&&x.i!==SOPH).pop();if(w)S.th=w.i/NPT|0;save();render();if(ub.dn.length&&ub.items.every(x=>x.shown)){toast('🎉 Thema compleet: '+ub.dn.join(', ')+' · +'+100*ub.dn.length+' 🪙');burst(['🎉','🪙','⭐'],30)}}
-function rev(j){if(!ub)return;const x=ub.items[j];if(x.shown)return;x.shown=true;x.fresh=1;cDown();fx(RAR(x.i));if(x.i===SOPH)toast('👑 SOPHIE CLICKEEZ!!! 🎉');fin();setTimeout(()=>{x.fresh=0},450)}
-function revAll(){if(!ub)return;let t=0;const fr=[];ub.items.forEach(x=>{if(!x.shown){x.shown=true;x.fresh=1;fr.push(x);t=Math.max(t,RAR(x.i));if(x.i===SOPH)toast('👑 SOPHIE CLICKEEZ!!! 🎉')}});cDown();fx(t);fin();setTimeout(()=>fr.forEach(x=>{x.fresh=0}),450)}
-function again(){if(!ub)return;const t=(ub.t===-2&&S.gold>0)?-2:ub.t;ub=null;if(t===-2&&S.gold<1){render();return}if(t===-1&&S.packs<1&&S.coins<50){render();toast('Nog te weinig muntjes.');return}openPack(t)}
-function setTh(k){S.th=k;colFilter='all';save();render()}
-function pickInBoard(i){if(i===SOPH){tab='co';render();toast('👑 Sophie Clickeez staat boven het toetsenbord!');return}S.th=i/NPT|0;colFilter='all';tab='co';save();render()}
-function enc(){const o=Object.keys(S.owned).map(k=>S.owned[k]>1?k+'x'+S.owned[k]:k).join(',');return'CLK3:'+btoa(JSON.stringify({v:V,c:S.coins,p:S.packs,k:S.clicks,t:S.th,d:Object.keys(S.done).join(','),g:S.gold,s:S.st,m:Object.keys(S.ms).join(','),n:Object.keys(S.nt).join(','),o}))}
-function mkBk(){const t=$('bko');t.value=enc();t.focus();t.select()}
-function cpBk(){const t=$('bko');if(!t.value)mkBk();const ok=()=>toast('Code gekopieerd!'),old=()=>{t.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopieer de code zelf uit het vak')}};try{navigator.clipboard.writeText(t.value).then(ok,old)}catch(e){old()}}
-function rsBk(){try{const v=$('bki').value.replace(/\s/g,'');if(v.indexOf('CLK3:')!==0)throw 0;const j=JSON.parse(atob(v.slice(5))),rm=j.v!==V;let a=0;String(j.o||'').split(',').forEach(s=>{if(!s)return;const q=s.split('x'),raw=+q[0],c=q[1]?q[1]|0:1,id=rm?remapId(raw):raw;if(c>0&&okId(id)){S.owned[id]=Math.max(S.owned[id]||0,c);a++}});S.coins=Math.max(S.coins,j.c|0);S.packs=Math.max(S.packs,j.p|0);S.clicks=Math.max(S.clicks,j.k|0);String(j.d||'').split(',').forEach(x=>{if(x!=='')S.done[+x]=1});S.gold=Math.max(S.gold|0,j.g|0);S.st=Math.max(S.st|0,j.s|0);S.th=Math.min(Math.max(j.t|0,0),TH.length-1);String(j.m||'').split(',').forEach(x=>{if(x!=='')S.ms[+x]=1});String(j.n||'').split(',').forEach(x=>{if(x!=='')S.nt[x]=1});save();render();toast('✅ Hersteld: '+a+' Clickeez samengevoegd')}catch(e){toast('Die code werkt niet. Plak hem helemaal, beginnend met CLK3:')}}
-let DS=null,cb=0,cbT=0;
-const uniq=()=>Object.keys(S.owned).length,rw=r=>(r.c?'+'+r.c+' 🪙 ':'')+(r.p?'+'+r.p+' 🎁 ':'')+(r.g?'+1 🌟':'');
-function Q(){if(!S.q||S.q.d!==today()||!Array.isArray(S.q.ids)||S.q.ids.length!==3||!S.q.ids.every(i=>i>=0&&i<MQ.length)||!S.q.p){const g=rng([...today()].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)),a=[0,1,2,3,4];for(let i=4;i>0;i--){const j=g()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}S.q={d:today(),ids:a.slice(0,3),p:{click:0,open:0,new:0,rare:0},c:[0,0,0]}}return S.q}
-function qp(k,n){const q=Q();q.p[k]+=n||1;q.ids.forEach((id,x)=>{const m=MQ[id];if(m[0]===k&&q.p[k]>=m[2]&&!q.c[x]&&!S.nt[q.d+x]){S.nt[q.d+x]=1;toast('🎯 Missie klaar! Pak je beloning bij Missies');ding();nav()}})}
-function canClaim(){const q=Q(),u=uniq();let n=0;q.ids.forEach((id,x)=>{if(!q.c[x]&&q.p[MQ[id][0]]>=MQ[id][2])n++});MS.forEach(m=>{if(!S.ms[m[0]]&&u>=m[0])n++});return n}
-function give(r){S.coins+=r.c|0;S.packs+=r.p|0;S.gold+=r.g|0}
-function claimQ(x){const q=Q(),m=MQ[q.ids[x]];if(q.c[x]||q.p[m[0]]<m[2])return;q.c[x]=1;give(m[3]);save();ding();burst(['🪙','⭐','🎁'],14);render()}
-function claimMs(n){const m=MS.find(a=>a[0]===n);if(!m||S.ms[n]||uniq()<n)return;S.ms[n]=1;give(m[1]);save();fx(2);burst(['🎉','🪙','🎁','⭐'],26);render()}
-function modal(h){$('md').innerHTML='<div class="mc">'+h+'</div>';$('md').classList.add('on')}
-function closeMd(){$('md').classList.remove('on')}
-function ymd(o){const d=new Date();d.setDate(d.getDate()+o);try{return d.toLocaleDateString('sv')}catch(e){return''}}
-const dayRow=cy=>`<div class="days">${[1,2,3,4,5,6,7].map(d=>`<div class="day ${d<cy?'on':d==cy?'now':''}">${d==7?'🌟':d}</div>`).join('')}</div>`;
-function dailyModal(){const st=S.daily===ymd(-1)?(S.st|0)+1:1,cy=Math.max(1,((st-1)%7)+1),c=10*cy,g=cy===7;DS={st,c,g};modal(`<div class="big">Welkom terug! 🔥</div><p class="muted">Dag ${cy} van 7 · ${st} ${st==1?'dag':'dagen'} op rij</p>${dayRow(cy)}<p style="font-size:18px;font-weight:800;margin:0">Vandaag: +3 🎁 +${c} 🪙${g?' +1 🌟 Gouden pakje':''}</p><button class="btn" onclick="claimDaily()">Pak het!</button>`)}
-function claimDaily(){if(!DS)return;S.st=DS.st;S.daily=today();S.packs+=3;S.coins+=DS.c;if(DS.g)S.gold++;save();closeMd();cDown(0);fx(DS.g?3:1);burst(['🎁','🪙','⭐','🔥'],24);DS=null;render();if(!S.tut)setTimeout(showTut,420)}
-function showTut(){modal(`<div class="big">Zo werkt het ✨</div><p style="font-size:18px;text-align:left;margin:0;line-height:1.7">🎁 <b>Open pakjes</b> en ontdek Clickeez<br>⌨️ <b>Klik op je toetsen</b> voor muntjes 🪙<br>📖 <b>Verzamel ze allemaal</b>, ook Sophie 👑<br>🎯 <b>Doe de missies</b> voor extra beloningen</p><button class="btn" onclick="S.tut=1;save();closeMd()">Begrepen!</button>`)}
-function startUp(){if(S.daily!==today()){dailyModal();return}if(!S.tut)showTut()}
-function vMis(){
- const q=Q(),u=uniq(),cy=Math.max(1,(((S.st|0)-1)%7)+1);
- return`<div class="col-wrap">
- <div class="col-hd"><div class="col-top"><span>🔥 Dagreeks: ${S.st|0} ${(S.st|0)==1?'dag':'dagen'}</span><span>Dag ${cy}/7</span></div>${dayRow(cy)}<small class="muted" style="font-size:13px">Kom elke dag terug. Op dag 7 krijg je een 🌟 Gouden pakje met minstens één Super of Mega!</small></div>
- <p class="big" style="text-align:left">🎯 Missies van vandaag</p>
- ${q.ids.map((id,x)=>{const m=MQ[id],p=Math.min(q.p[m[0]],m[2]),ok=p>=m[2];return`<div class="mis"><div class="mis-t"><span>${m[1]}</span><span>${rw(m[3])}</span></div><div class="bar"><i style="width:${p/m[2]*100}%"></i></div><div class="mis-t"><small>${p}/${m[2]}</small>${q.c[x]?'<span>✅</span>':ok?`<button class="btn sm" onclick="claimQ(${x})">Pak beloning!</button>`:''}</div></div>`}).join('')}
- <p class="big" style="text-align:left">🏆 Doelen</p>
- ${MS.map(m=>{const ok=u>=m[0],cl=S.ms[m[0]];return`<div class="mis"><div class="mis-t"><span>${m[0]} Clickeez verzamelen</span><span>${rw(m[1])}</span></div><div class="bar"><i style="width:${Math.min(100,u/m[0]*100)}%"></i></div><div class="mis-t"><small>${Math.min(u,m[0])}/${m[0]}</small>${cl?'<span>✅</span>':ok?`<button class="btn sm" onclick="claimMs(${m[0]})">Pak beloning!</button>`:''}</div></div>`}).join('')}
- </div>`}
-function vCol(){
- const cnt=TH.map(()=>0);let n=0;
- for(const k in S.owned){n++;if(+k<SOPH)cnt[k/NPT|0]++}
- const sp=!!S.owned[SOPH],ti=S.th|0,t=TH[ti],pct=((n/N)*100).toFixed(1);
- const start=ti*NPT,end=start+NPT;
- const list=[];
- for(let i=start;i<end;i++){
-  const own=!!S.owned[i];
-  if(colFilter==='own'&&!own)continue;
-  if(colFilter==='miss'&&own)continue;
-  list.push(i);
- }
- return`<div class="col-wrap">
-  <div class="col-hd">
-   <div class="col-top"><span>📖 Verzameling: ${n} / ${N} (${pct}%)</span><span>👑 Sophie: ${sp?'Gevonden!':'Nog niet'}</span></div>
-   <div class="bar"><i style="width:${pct}%"></i></div>
-   <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
-    <div class="row" style="gap:6px">
-     <button class="btn sm ${colFilter==='all'?'':'alt'}" onclick="colFilter='all';render()">Alles (${NPT})</button>
-     <button class="btn sm ${colFilter==='own'?'':'alt'}" onclick="colFilter='own';render()">Bezit (${cnt[ti]})</button>
-     <button class="btn sm ${colFilter==='miss'?'':'alt'}" onclick="colFilter='miss';render()">Mist (${NPT-cnt[ti]})</button>
-    </div>
-    <button class="btn sm alt" onclick="pickInBoard(${start})">⌨️ Open thema</button>
-   </div>
+  <div class="app-shell">
+    <!-- TOPBALK -->
+    <header class="top-bar">
+      <button class="brand-pill" id="homeBtn" aria-label="Terug naar start">
+        <span>🏠</span>
+        <span>RekenVriendje</span>
+      </button>
+
+      <div class="top-actions">
+        <button class="icon-btn collection-pill" id="stickerBookBtn" aria-label="Mijn Verzamelboek">
+          <span>🐾</span>
+          <span id="collectionCounterLabel">1/50</span>
+          <span>•</span>
+          <span id="totalStarsLabel">0 ⭐</span>
+        </button>
+        <button class="icon-btn" id="soundToggleBtn" aria-label="Geluid aan of uit">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCHERM 1: STARTSCHERM -->
+    <main id="screenHome" class="screen active">
+      <section class="welcome-banner">
+        <div class="welcome-text">
+          <h1>Hoi topper! 👋</h1>
+          <p>Kies een oefening. Elke <strong>5 sterren</strong> verdien je een cadeautje voor je verzamelboek!</p>
+        </div>
+        <div class="active-buddy-card" id="homeBuddyCard" title="Bekijk je vriendjes">
+          <div id="homeBuddyAvatar"></div>
+          <span id="homeBuddyLabel">Maatje</span>
+        </div>
+      </section>
+
+      <section class="category-grid" id="categoryGrid"></section>
+    </main>
+
+    <!-- SCHERM 2: SPELEN (5 SOMMEN PER RONDE) -->
+    <main id="screenPlay" class="screen">
+      <div class="progress-header">
+        <div class="progress-label-row">
+          <span id="roundCategoryTitle">Plus tot 20</span>
+          <span id="roundStepText">Som 1 van 5</span>
+        </div>
+        <div class="star-track" id="starTrack">
+          <div class="star-slot current">☆</div>
+          <div class="star-slot">☆</div>
+          <div class="star-slot">☆</div>
+          <div class="star-slot">☆</div>
+          <div class="star-slot">☆</div>
+          <div class="chest-goal" title="Cadeautje na 5 sommen">🎁</div>
+        </div>
+      </div>
+
+      <div class="buddy-bar">
+        <div id="playBuddyAvatar"></div>
+        <div class="buddy-speech" id="buddySpeech">Neem rustig de tijd. Jij kunt dit!</div>
+        <button class="hint-toggle-btn" id="toggleHelperBtn">🧱 Hulpblokjes</button>
+      </div>
+
+      <div class="question-card">
+        <div class="question-sublabel" id="questionSublabel">Reken uit</div>
+        <div class="question-text" id="questionText">8 + 7 = ?</div>
+
+        <div class="visual-helper-area" id="visualHelperArea">
+          <div class="helper-caption" id="helperCaption">Tel de blokjes rustig mee:</div>
+          <div class="blocks-container" id="blocksContainer"></div>
+        </div>
+      </div>
+
+      <div class="answers-grid" id="answersGrid"></div>
+    </main>
+
+    <!-- SCHERM 3: CADEAUTJE NA 5 SOMMEN -->
+    <main id="screenReward" class="screen">
+      <div class="reward-card">
+        <div class="reward-badge" id="rewardBadgeText">🎉 5 sterren verzameld!</div>
+        <h2 style="margin:0; font-size:1.65rem;" id="rewardTitle">Nieuw vriendje!</h2>
+        <div class="reward-stage" id="rewardAvatarStage"></div>
+        <div class="reward-bio" id="rewardBioText"></div>
+        <button class="primary-cta" id="nextRoundBtn">Nog een ronde van 5 ⭐</button>
+        <button class="secondary-cta" id="rewardToHomeBtn">Kies een andere oefening</button>
+      </div>
+    </main>
+
+    <!-- SCHERM 4: VERZAMELBOEK (50 VRIENDJES + EVOLUTIES + HOEDJES) -->
+    <main id="screenStickers" class="screen">
+      <div class="welcome-banner" style="margin-bottom:12px;">
+        <div class="welcome-text">
+          <h1>Verzamelboek (<span id="bookUnlockedCount">1</span>/50) 🐾</h1>
+          <p>Tik op een vriendje als jouw maatje. Dubbele vriendjes groeien naar <strong>Zilver, Goud & Regenboog</strong>!</p>
+        </div>
+        <button class="icon-btn" id="closeStickersBtn">Terug</button>
+      </div>
+
+      <!-- Hoedje wisselen voor het gekozen maatje -->
+      <div class="hat-selector-bar">
+        <div style="font-weight:800; font-size:0.92rem;" id="activeBuddyHatTitle">
+          Maatje hoedje wisselen:
+        </div>
+        <button class="icon-btn" style="height:42px; min-width:auto; font-size:0.9rem;" id="cycleHatBtn">
+          🎩 Wissel hoedje (<span id="unlockedHatsCount">1</span>)
+        </button>
+      </div>
+
+      <!-- 5 rustige wereld-tabbladen van elk 10 vriendjes -->
+      <div class="world-tabs" id="worldTabs"></div>
+
+      <div class="sticker-grid" id="stickerGrid"></div>
+
+      <!-- Beveiligde ouder-resetknop (3 seconden ingedrukt houden) -->
+      <div class="parent-reset-zone">
+        <button class="hold-reset-btn" id="holdResetBtn">
+          <div class="hold-reset-progress" id="holdResetProgress"></div>
+          <span id="holdResetLabel">🔒 Ouders: houd 3 sec ingedrukt om opnieuw te beginnen</span>
+        </button>
+      </div>
+    </main>
   </div>
-  <div class="col-grid">${TH.map((x,k)=>`<button class="col-th ${k==ti?'on':''}" onclick="setTh(${k})"><div class="col-th-top"><span>${x[0]} ${x[1]}</span><small>${cnt[k]===NPT?'✅':cnt[k]+'/'+NPT}</small></div><div class="bar"><i style="width:${(cnt[k]/NPT)*100}%"></i></div></button>`).join('')}</div>
-  <div class="col-hd"><div class="col-top"><span>${t[0]} ${t[1]} (${cnt[ti]}/${NPT})</span><small>Tik op een Clickee om het toetsenbord te openen</small></div></div>
-  <div class="col-keys">${list.length?list.map(i=>{const c=S.owned[i]||0;return c?`<div class="mini-k own r${RAR(i)}" role="button" tabindex="0" onclick="pickInBoard(${i})" title="${NM(i)}">${svg(i)}${c>1?`<b>×${c}</b>`:''}</div>`:`<div class="mini-k" title="Nog niet gevonden">#${(i%NPT)+1}</div>`}).join(''):'<div style="grid-column:1/-1;padding:16px;text-align:center" class="muted">Geen Clickeez in dit filter.</div>'}</div>
-  <details class="bk"><summary>💾 Back-up en herstel (voor ouders)</summary>
-   <p class="muted" style="text-align:left;margin-top:8px">Bewaar de code ergens veilig, bijvoorbeeld in een notitie. Herstellen voegt samen met wat ze nu heeft, dus er gaat niets verloren.</p>
-   <div class="row" style="margin-top:8px"><button class="btn sm" onclick="mkBk()">Code maken</button><button class="btn sm alt" onclick="cpBk()">Kopieer</button></div>
-   <textarea id="bko" readonly rows="3" placeholder="Hier verschijnt de code"></textarea>
-   <textarea id="bki" rows="3" placeholder="Plak hier een code om te herstellen"></textarea>
-   <button class="btn sm" onclick="rsBk()">Herstellen (samenvoegen)</button>
-  </details>
- </div>`}
-function vCo(){
- const ti=S.th,t=TH[ti],cnt=TH.map(()=>0);let sp=S.owned[SOPH];
- for(const k in S.owned){if(+k<SOPH)cnt[k/NPT|0]++}
- let sl='';for(let v=0;v<NPT;v++){const i=ti*NPT+v;sl+=S.owned[i]?`<div class="sl r${RA[i]}" data-i="${i}" role="button" tabindex="0" aria-label="${NM(i)}" onkeydown="kKey(event,this,${i})">${svg(i)}${S.owned[i]>1?`<u>×${S.owned[i]}</u>`:''}</div>`:`<div class="sl e">${t[0]}</div>`}
- return`<div class="co">
-<div class="chips">${TH.map((x,k)=>`<button class="chip ${k==ti?'on':''}" onclick="setTh(${k})">${x[0]}<small>${cnt[k]===NPT?'✅':cnt[k]+'/'+NPT}</small></button>`).join('')}</div>
-<div class="ctl"><button class="arr" onclick="setTh((S.th+TH.length-1)%TH.length)">◀</button><span>${t[1]} (${cnt[ti]}/${NPT})</span><button class="arr" onclick="setTh((S.th+1)%TH.length)">▶</button><div class="sph">👑${sp?`<div class="sl r4" data-i="${SOPH}" role="button" tabindex="0" aria-label="Sophie Clickeez" onkeydown="kKey(event,this,${SOPH})">${svg(SOPH)}</div>`:'<div class="mk">?</div>'}</div></div>
-<div class="bd" style="--h:${t[2]}"><div class="gr">${sl}</div><div class="sb" id="sb">Tik op een toets!</div></div></div>`}
-function kKey(e,el,i){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!el.classList.contains('down')){press(el,i);setTimeout(()=>rel(el),140)}}}
-function kRev(e,j){if(e.key==='Enter'||e.key===' '){e.preventDefault();rev(j)}}
-function kPack(e,on){if(e.key==='Enter'||e.key===' '){e.preventDefault();openPack(on)}}
-function press(el,i){if(el.classList.contains('down'))return;el.classList.add('down');const now=Date.now();cb=now-cbT<700?cb+1:1;cbT=now;cDown(cb);const r=RAR(i),c=CPC[r];S.clicks++;qp('click');S.coins+=c;let t='+'+c+' 🪙';if(cb>=5)t+=' · ×'+cb;if(S.clicks%25===0){S.coins+=10;t+=' +10 bonus!';burst(['🪙','✨'],8);ding()}fl(el,t);$('coins').textContent=S.coins;const f=$('sb');if(f)f.textContent=NM(i)+' · '+RN[r]+' · +'+c+' 🪙';try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
-function rel(el){if(el.classList.contains('down')){el.classList.remove('down');cUp();save()}}
-function bindCo(){const m=$('main');let cur=null;const up=()=>{if(cur){rel(cur);cur=null}};m.onpointerdown=e=>{const s=e.target.closest('.sl[data-i]');if(!s)return;up();cur=s;press(s,+s.dataset.i)};m.onpointerup=m.onpointerleave=m.onpointercancel=up;const c=document.querySelector('.chip.on');if(c)c.scrollIntoView({inline:'center',block:'nearest'})}
-render();startUp();
-</script>
+
+  <script>
+    /* ==========================================================================
+       1. ZACHTE WEB AUDIO API SYNTHESIZER (STANDALONE, GEEN EXTERNE GELUIDEN)
+       ========================================================================== */
+    class GentleAudio {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      unlock() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      tone(freq, type = 'sine', duration = 0.24, vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        const t = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(vol, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + duration + 0.03);
+      }
+
+      tap() {
+        this.tone(440, 'sine', 0.07, 0.07, 0);
+      }
+
+      // Zachte marimba/harp ping bij goed antwoord
+      success() {
+        this.tone(523.25, 'triangle', 0.26, 0.14, 0);     // C5
+        this.tone(659.25, 'triangle', 0.28, 0.14, 0.08);  // E5
+        this.tone(783.99, 'sine', 0.40, 0.15, 0.16);      // G5
+      }
+
+      // Heel zacht houten tikje bij hulp/foutje (niet bestraffend)
+      gentleWoodTap() {
+        this.tone(235, 'sine', 0.14, 0.09, 0);
+      }
+
+      // Warm akkoord bij het openen van het cadeautje
+      rewardChord() {
+        const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+        notes.forEach((n, i) => {
+          this.tone(n, 'triangle', 0.48, 0.13, i * 0.1);
+        });
+      }
+    }
+
+    const audio = new GentleAudio();
+
+    /* ==========================================================================
+       2. DE 50 UNIEKE REKEN-VRIENDJES (5 WERELDEN × 10 VRIENDJES) & HOEDJES
+       ========================================================================== */
+    const WORLDS = [
+      { id: 0, label: '🌲 Bosvriendjes' },
+      { id: 1, label: '🌻 Boerderij & Tuin' },
+      { id: 2, label: '🌊 Waterwereld' },
+      { id: 3, label: '🦁 Savanne & Jungle' },
+      { id: 4, label: '✨ Fantasie & Ruimte' }
+    ];
+
+    const HATS = [
+      { id: 'none', icon: '', name: 'Geen hoedje' },
+      { id: 'crown', icon: '👑', name: 'Gouden Kroontje' },
+      { id: 'bow', icon: '🎀', name: 'Lief Strikje' },
+      { id: 'tophat', icon: '🎩', name: 'Tovenaarshoed' },
+      { id: 'flower', icon: '🌸', name: 'Lentebloem' },
+      { id: 'party', icon: '🎉', name: 'Feestmuts' },
+      { id: 'glasses', icon: '😎', name: 'Stoere Bril' },
+      { id: 'star', icon: '⭐', name: 'Sterrenspeld' },
+      { id: 'cap', icon: '🧢', name: 'Sportpet' },
+      { id: 'sprout', icon: '🌱', name: 'Geluksblaadje' }
+    ];
+
+    const TIER_NAMES = {
+      1: { label: 'Basis', badge: '🥉' },
+      2: { label: 'Zilver', badge: '🥈' },
+      3: { label: 'Goud', badge: '🥇' },
+      4: { label: 'Regenboog', badge: '🌈' }
+    };
+
+    const FRIENDS = [
+      // Wereld 0: Bosvriendjes (1-10)
+      { id: 1, world: 0, emoji: '🦊', name: 'Vosje Finn', bio: 'Houdt van rustige wandelingen en slimme plussommen.' },
+      { id: 2, world: 0, emoji: '🦉', name: 'Uiltje Ollie', bio: 'Telt ’s avonds alle twinkelende sterren aan de hemel.' },
+      { id: 3, world: 0, emoji: '🦔', name: 'Egeltje Saar', bio: 'Verzamelt herfstblaadjes in groepjes van vijf.' },
+      { id: 4, world: 0, emoji: '🐿️', name: 'Eekhoorn Noor', bio: 'Bewart precies tien eikeltjes in haar holletje.' },
+      { id: 5, world: 0, emoji: '🐻', name: 'Beertje Bram', bio: 'Geeft altijd een dikke knuffel als een som lastig is.' },
+      { id: 6, world: 0, emoji: '🦌', name: 'Hertje Lotte', bio: 'Maakt grote sprongen van tien op de getallenlijn.' },
+      { id: 7, world: 0, emoji: '🦡', name: 'Dasje Daan', bio: 'Graaft de mooiste rekenschatten op onder de bomen.' },
+      { id: 8, world: 0, emoji: '🐇', name: 'Konijntje Pip', bio: 'Huppelt vrolijk met sprongen van twee door het gras.' },
+      { id: 9, world: 0, emoji: '🦝', name: 'Wasbeer Max', bio: 'Wast zijn pootjes en telt elke vinger keurig na.' },
+      { id: 10, world: 0, emoji: '🐺', name: 'Wolfje Luna', bio: 'Luistert rustig naar de wind en moedigt je aan.' },
+
+      // Wereld 1: Boerderij & Tuin (11-20)
+      { id: 11, world: 1, emoji: '🐶', name: 'Puppie Bo', bio: 'Kwispelt blij bij elke ster die jij verdient!' },
+      { id: 12, world: 1, emoji: '🐱', name: 'Poesje Mila', bio: 'Spint zachtjes terwijl jij rustig nadenkt.' },
+      { id: 13, world: 1, emoji: '🐷', name: 'Biggetje Knor', bio: 'Vindt splitsen en verdubbelen reuzegezellig.' },
+      { id: 14, world: 1, emoji: '🐮', name: 'Koe Klara', bio: 'Telt alle madeliefjes in de groene wei.' },
+      { id: 15, world: 1, emoji: '🐑', name: 'Schaapje Wol', bio: 'Is superzacht en helpt je kalm te blijven.' },
+      { id: 16, world: 1, emoji: '🐥', name: 'Kuikentje Piep', bio: 'Klein maar dapper, net als jij!' },
+      { id: 17, world: 1, emoji: '🐴', name: 'Pony Sterre', bio: 'Galoppeert vrolijk door de tafel van tien.' },
+      { id: 18, world: 1, emoji: '🐝', name: 'Bijtje Zoem', bio: 'Vliegt van bloem naar bloem om honing te tellen.' },
+      { id: 19, world: 1, emoji: '🐞', name: 'Lieveheersbeestje Stip', bio: 'Heeft evenveel stippen links als rechts!' },
+      { id: 20, world: 1, emoji: '🦋', name: 'Vlinder Fien', bio: 'Fladdert rustig rond en viert jouw succes.' },
+
+      // Wereld 2: Waterwereld (21-30)
+      { id: 21, world: 2, emoji: '🐬', name: 'Dolfijn Sam', bio: 'Maakt een vrolijke duik bij elk goed antwoord.' },
+      { id: 22, world: 2, emoji: '🐢', name: 'Schildpad Tom', bio: 'Doet alles lekker op zijn eigen rustige tempo.' },
+      { id: 23, world: 2, emoji: '🐙', name: 'Octopus Otto', bio: 'Heeft acht armen om mee te helpen tellen!' },
+      { id: 24, world: 2, emoji: '🐳', name: 'Walvis Waldi', bio: 'Spuit een fonteintje van geluk als je klaar bent.' },
+      { id: 25, world: 2, emoji: '🐧', name: 'Pinguïn Pien', bio: 'Glijdt soepel over het ijs naar het goede antwoord.' },
+      { id: 26, world: 2, emoji: '🦭', name: 'Zeehondje Flip', bio: 'Klapt met zijn vinnen voor jouw inzet!' },
+      { id: 27, world: 2, emoji: '🐠', name: 'Koraalvis Nemo', bio: 'Zwemt tussen kleurrijke schelpen op de zeebodem.' },
+      { id: 28, world: 2, emoji: '🦀', name: 'Krabbetje Kees', bio: 'Telt tot tien met zijn twee grote scharen.' },
+      { id: 29, world: 2, emoji: '🐸', name: 'Kikker Kwak', bio: 'Springt van waterlelie naar waterlelie.' },
+      { id: 30, world: 2, emoji: '🦆', name: 'Eendje Kwek', bio: 'Dobbert heerlijk kalm op de vijver.' },
+
+      // Wereld 3: Savanne & Jungle (31-40)
+      { id: 31, world: 3, emoji: '🦁', name: 'Leeuwtje Leo', bio: 'Heeft een dapper hart en geeft nooit op.' },
+      { id: 32, world: 3, emoji: '🐘', name: 'Olifantje Ella', bio: 'Onthoudt alle tafels met haar grote oren.' },
+      { id: 33, world: 3, emoji: '🦒', name: 'Giraf Gigi', bio: 'Kan hoog over alle tientallen heen kijken.' },
+      { id: 34, world: 3, emoji: '🐼', name: 'Panda Poe', bio: 'Knabbelt op bamboe en rekent stap voor stap.' },
+      { id: 35, world: 3, emoji: '🐨', name: 'Koala Kiki', bio: 'Houdt van rustige pauzes in de eucalyptusboom.' },
+      { id: 36, world: 3, emoji: '🐒', name: 'Aapje Joep', bio: 'Slingert vrolijk van de ene som naar de andere.' },
+      { id: 37, world: 3, emoji: '🦓', name: 'Zebra Zaza', bio: 'Telt al haar zwarte en witte strepen netjes.' },
+      { id: 38, world: 3, emoji: '🦜', name: 'Papegaai Paco', bio: 'Zegt steeds: "Wat doe jij het goed!"' },
+      { id: 39, world: 3, emoji: '🦥', name: 'Luiaard Luuk', bio: 'Herinnert je eraan dat haasten helemaal niet hoeft.' },
+      { id: 40, world: 3, emoji: '🦩', name: 'Flamingo Flo', bio: 'Staat superknap op één been te rekenen.' },
+
+      // Wereld 4: Fantasie & Ruimte (41-50)
+      { id: 41, world: 4, emoji: '🦄', name: 'Eenhoorn Nova', bio: 'Strooit zachte sterrenstof over je rekenwerk.' },
+      { id: 42, world: 4, emoji: '🐲', name: 'Draakje Duco', bio: 'Blaast warme, vriendelijke wolkjes van trots.' },
+      { id: 43, world: 4, emoji: '🦖', name: 'Dino Dex', bio: 'Een superlieve dino die dol is op grote getallen.' },
+      { id: 44, world: 4, emoji: '🤖', name: 'Robotje Robo', bio: 'Piept vrolijk: "Biep-boep, rekenkracht geactiveerd!"' },
+      { id: 45, world: 4, emoji: '👽', name: 'Ruimtevriendje Zorg', bio: 'Kwam helemaal van de maan om jou te helpen.' },
+      { id: 46, world: 4, emoji: '🧚', name: 'Elfje Roos', bio: 'Fluistert handige rekentrucjes in je oor.' },
+      { id: 47, world: 4, emoji: '🧜‍♀️', name: 'Zeemeermin Coral', bio: 'Zingt een zacht liedje over parels en sterren.' },
+      { id: 48, world: 4, emoji: '🧙‍♂️', name: 'Tovenaar Merlijn', bio: 'Tovert lastige sommen om in makkelijke blokjes.' },
+      { id: 49, world: 4, emoji: '👻', name: 'Spookje Lief', bio: 'Een heel verlegen, lief spookje dat graag meedoet.' },
+      { id: 50, world: 4, emoji: '🌟', name: 'Kosmische Ster', bio: 'De allerlaatste sterrenvriend van het hele universum!' }
+    ];
+
+    /* ==========================================================================
+       3. GROEP 4 SOMMEN & SLIMME AFLEIDERS
+       ========================================================================== */
+    const CATEGORIES = [
+      { id: 'plus20', title: 'Plus tot 20', desc: 'Bijv. 8 + 7 en 13 + 5', icon: '➕', bg: '#E8F3EE', color: '#4F8A66' },
+      { id: 'min20', title: 'Min tot 20', desc: 'Bijv. 15 − 7 en 18 − 6', icon: '➖', bg: '#E7F2F7', color: '#4E849E' },
+      { id: 'tot100', title: 'Sommen tot 100', desc: 'Bijv. 30 + 40, 45 + 10, 34 + 5', icon: '💯', bg: '#FCF1E3', color: '#BF7E38' },
+      { id: 'tafels', title: 'Tafels (1, 2, 5, 10)', desc: 'Groepjes zoals 4 × 5 en 6 × 2', icon: '✖️', bg: '#EFEBF8', color: '#6D5EA3' },
+      { id: 'splitsen', title: 'Splitsen & Dubbel', desc: 'Dubbele van 7, helft, splitsen', icon: '🧩', bg: '#FDE8EF', color: '#B55779' },
+      { id: 'mix', title: 'Mix Avontuur', desc: 'Alles gezellig door elkaar!', icon: '🌈', bg: '#F2EEE6', color: '#4A5568' }
+    ];
+
+    const MESSAGES = {
+      start: [
+        'Neem rustig de tijd. Jij kunt dit!',
+        'Kijk stap voor stap naar de getallen.',
+        'Druk gerust op Hulpblokjes als je wilt tellen!'
+      ],
+      correct: [
+        'Super knap gedaan! Weer een ster erbij ⭐',
+        'Helemaal goed! Wat reken jij fijn!',
+        'Yes! Dat heb je slim aangepakt!',
+        'Wauw, goed uitgerekend!'
+      ],
+      wrong: [
+        'Bijna! Kijk rustig naar de blokjes en kies een ander vakje.',
+        'Geeft helemaal niets! Tel de stippen maar even mee.',
+        'Goed geprobeerd! Probeer nog eens op je gemak.'
+      ]
+    };
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateQuestion(categoryId) {
+      let cat = categoryId;
+      if (cat === 'mix') {
+        const pool = ['plus20', 'min20', 'tot100', 'tafels', 'splitsen'];
+        cat = pool[randInt(0, pool.length - 1)];
+      }
+
+      if (cat === 'plus20') {
+        const a = randInt(4, 14);
+        const b = randInt(2, 20 - a);
+        return {
+          sublabel: 'Plus tot 20',
+          text: `${a} + ${b} = ?`,
+          answer: a + b,
+          helperType: 'plus',
+          a,
+          b
+        };
+      }
+
+      if (cat === 'min20') {
+        const a = randInt(8, 19);
+        const b = randInt(2, Math.min(9, a - 1));
+        return {
+          sublabel: 'Min tot 20',
+          text: `${a} − ${b} = ?`,
+          answer: a - b,
+          helperType: 'min',
+          a,
+          b
+        };
+      }
+
+      if (cat === 'tot100') {
+        const variant = randInt(1, 3);
+        if (variant === 1) {
+          // Tientallen: 30 + 40 of 60 - 20
+          const isPlus = Math.random() > 0.4;
+          if (isPlus) {
+            const a = randInt(1, 6) * 10;
+            const b = randInt(1, 9 - a / 10) * 10;
+            return { sublabel: 'Tientallen', text: `${a} + ${b} = ?`, answer: a + b, helperType: 'tens', a, b, op: '+' };
+          } else {
+            const a = randInt(4, 9) * 10;
+            const b = randInt(1, a / 10 - 1) * 10;
+            return { sublabel: 'Tientallen', text: `${a} − ${b} = ?`, answer: a - b, helperType: 'tens', a, b, op: '-' };
+          }
+        } else if (variant === 2) {
+          // +10 of -10 sprong: bijv. 45 + 10
+          const base = randInt(12, 79);
+          const isPlus = Math.random() > 0.4;
+          if (isPlus) {
+            return {
+              sublabel: 'Sprong van 10',
+              text: `${base} + 10 = ?`,
+              answer: base + 10,
+              helperType: 'tens',
+              a: Math.floor(base / 10) * 10,
+              b: 10,
+              op: '+',
+              captionOverride: `Er komt 1 tiental (10) bij ${base}:`
+            };
+          } else {
+            return {
+              sublabel: 'Sprong van 10',
+              text: `${base} − 10 = ?`,
+              answer: base - 10,
+              helperType: 'tens',
+              a: Math.floor(base / 10) * 10,
+              b: 10,
+              op: '-',
+              captionOverride: `Er gaat 1 tiental (10) af van ${base}:`
+            };
+          }
+        } else {
+          // Eenvoudige som tot 100 zonder tientaloverschrijding: 34 + 5
+          const tens = randInt(2, 8) * 10;
+          const ones = randInt(2, 5);
+          const add = randInt(1, 9 - ones);
+          return {
+            sublabel: 'Sommen tot 100',
+            text: `${tens + ones} + ${add} = ?`,
+            answer: tens + ones + add,
+            helperType: 'plus',
+            a: ones,
+            b: add,
+            captionOverride: `Tel eerst de losse bij elkaar: ${ones} + ${add}`
+          };
+        }
+      }
+
+      if (cat === 'tafels') {
+        const tables = [1, 2, 5, 10];
+        const table = tables[randInt(0, tables.length - 1)];
+        const groups = randInt(2, 10);
+        return {
+          sublabel: `Tafel van ${table}`,
+          text: `${groups} × ${table} = ?`,
+          answer: groups * table,
+          helperType: 'groups',
+          groups,
+          perGroup: table
+        };
+      }
+
+      // Splitsen, Dubbele & Helft
+      const mode = randInt(1, 3);
+      if (mode === 1) {
+        const whole = Math.random() > 0.45 ? 10 : randInt(11, 16);
+        const partA = randInt(2, whole - 2);
+        return {
+          sublabel: `Splits ${whole}`,
+          text: `${whole} = ${partA} + ?`,
+          answer: whole - partA,
+          helperType: 'split',
+          whole,
+          partA
+        };
+      } else if (mode === 2) {
+        const n = randInt(3, 10);
+        return {
+          sublabel: 'Verdubbelen',
+          text: `Dubbele van ${n} = ?`,
+          answer: n * 2,
+          helperType: 'plus',
+          a: n,
+          b: n
+        };
+      } else {
+        const half = randInt(3, 10);
+        const whole = half * 2;
+        return {
+          sublabel: 'De helft',
+          text: `Helft van ${whole} = ?`,
+          answer: half,
+          helperType: 'split',
+          whole,
+          partA: half,
+          captionOverride: `Verdeel ${whole} eerlijk in twee gelijke delen:`
+        };
+      }
+    }
+
+    function generateSmartChoices(correct) {
+      const choices = new Set([correct]);
+      const nearDeltas = [-3, -2, -1, 1, 2, 3, 4, 5, 10, -10];
+      let guard = 0;
+      while (choices.size < 4 && guard < 60) {
+        guard++;
+        const delta = nearDeltas[randInt(0, nearDeltas.length - 1)];
+        const candidate = correct + delta;
+        if (candidate >= 0 && candidate <= 100 && candidate !== correct) {
+          choices.add(candidate);
+        }
+      }
+      while (choices.size < 4) {
+        choices.add(choices.size + 1);
+      }
+      return Array.from(choices).sort(() => Math.random() - 0.5);
+    }
+
+    /* ==========================================================================
+       4. OPSLAG & VOORTGANG (LOCALSTORAGE)
+       ========================================================================== */
+    const STORAGE_KEY = 'rekenvriendje_50_v1';
+
+    function createInitialState() {
+      return {
+        totalStars: 0,
+        // unlocked[friendId] = { tier: 1..4, hat: 'none' | hatId }
+        unlocked: {
+          1: { tier: 1, hat: 'none' }
+        },
+        unlockedHats: ['none', 'sprout'],
+        activeBuddyId: 1,
+        soundEnabled: true
+      };
+    }
+
+    let state = loadState();
+    let activeWorldTab = 0;
+    let currentCategory = 'plus20';
+    let roundStars = 0;
+    let currentQuestion = null;
+    let mistakesOnCurrent = 0;
+    let isLocked = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return { ...createInitialState(), ...parsed };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Negeer als opslag beperkt is
+      }
+    }
+
+    /* ==========================================================================
+       5. AVATAR RENDERER (MET TIER & HOEDJE)
+       ========================================================================== */
+    function renderBuddyAvatarHTML(friendId, sizeClass = '', overrideTier = null, overrideHat = null) {
+      const friend = FRIENDS.find(f => f.id === friendId) || FRIENDS[0];
+      const entry = state.unlocked[friendId] || { tier: 1, hat: 'none' };
+      const tier = overrideTier !== null ? overrideTier : entry.tier;
+      const hatId = overrideHat !== null ? overrideHat : entry.hat;
+      const hatObj = HATS.find(h => h.id === hatId) || HATS[0];
+      const tierInfo = TIER_NAMES[tier] || TIER_NAMES[1];
+
+      return `
+        <div class="buddy-avatar ${sizeClass} tier-${tier}">
+          ${hatObj.icon ? `<span class="buddy-hat">${hatObj.icon}</span>` : ''}
+          <span>${friend.emoji}</span>
+          ${tier > 1 ? `<span class="buddy-tier-badge">${tierInfo.badge}</span>` : ''}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. SCHERMEN & NAVIGATIE
+       ========================================================================== */
+    const screens = {
+      home: document.getElementById('screenHome'),
+      play: document.getElementById('screenPlay'),
+      reward: document.getElementById('screenReward'),
+      stickers: document.getElementById('screenStickers')
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+      updateHeaderAndBuddy();
+    }
+
+    function updateHeaderAndBuddy() {
+      const unlockedCount = Object.keys(state.unlocked).length;
+      document.getElementById('collectionCounterLabel').textContent = `${unlockedCount}/50`;
+      document.getElementById('totalStarsLabel').textContent = `${state.totalStars} ⭐`;
+
+      audio.enabled = state.soundEnabled;
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      const activeFriend = FRIENDS.find(f => f.id === state.activeBuddyId) || FRIENDS[0];
+      document.getElementById('homeBuddyAvatar').innerHTML = renderBuddyAvatarHTML(activeFriend.id, 'size-sm');
+      document.getElementById('homeBuddyLabel').textContent = activeFriend.name.split(' ')[0];
+      document.getElementById('playBuddyAvatar').innerHTML = renderBuddyAvatarHTML(activeFriend.id, 'size-sm');
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const card = document.createElement('button');
+        card.className = 'cat-card';
+        card.innerHTML = `
+          <div class="cat-icon" style="background:${cat.bg}; color:${cat.color};">${cat.icon}</div>
+          <div class="cat-info">
+            <h2>${cat.title}</h2>
+            <p>${cat.desc}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          audio.tap();
+          startRound(cat.id);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function startRound(catId) {
+      currentCategory = catId;
+      roundStars = 0;
+      const catObj = CATEGORIES.find(c => c.id === catId);
+      document.getElementById('roundCategoryTitle').textContent = catObj ? catObj.title : 'Rekenen';
+      showScreen('play');
+      loadNextQuestion();
+    }
+
+    function updateStarProgress() {
+      const slots = document.querySelectorAll('#starTrack .star-slot');
+      slots.forEach((slot, idx) => {
+        slot.classList.remove('filled', 'current');
+        if (idx < roundStars) {
+          slot.classList.add('filled');
+          slot.textContent = '⭐';
+        } else if (idx === roundStars) {
+          slot.classList.add('current');
+          slot.textContent = '☆';
+        } else {
+          slot.textContent = '☆';
+        }
+      });
+      document.getElementById('roundStepText').textContent = `Som ${Math.min(roundStars + 1, 5)} van 5`;
+    }
+
+    function buildVisualHelper(q) {
+      const container = document.getElementById('blocksContainer');
+      const caption = document.getElementById('helperCaption');
+      container.innerHTML = '';
+
+      if (q.captionOverride) {
+        caption.textContent = q.captionOverride;
+      } else if (q.helperType === 'plus') {
+        caption.textContent = `Blauw is ${q.a} en oranje is ${q.b}. Tel ze samen:`;
+      } else if (q.helperType === 'min') {
+        caption.textContent = `Begin met ${q.a} stippen en haal er ${q.b} weg:`;
+      } else if (q.helperType === 'groups') {
+        caption.textContent = `${q.groups} groepjes van ${q.perGroup} stippen:`;
+      } else if (q.helperType === 'split') {
+        caption.textContent = `Samen ${q.whole}. Er zijn er al ${q.partA} blauw:`;
+      } else if (q.helperType === 'tens') {
+        caption.textContent = `Elke staaf is een tiental (10):`;
+      }
+
+      if (q.helperType === 'plus' || q.helperType === 'split') {
+        const total = q.helperType === 'plus' ? q.a + q.b : q.whole;
+        const firstCount = q.helperType === 'plus' ? q.a : q.partA;
+        const frames = total > 10 ? 2 : 1;
+        let idx = 0;
+
+        for (let f = 0; f < frames; f++) {
+          const frame = document.createElement('div');
+          frame.className = 'ten-frame';
+          for (let c = 0; c < 10; c++) {
+            const dot = document.createElement('div');
+            dot.className = 'block-dot';
+            if (idx < firstCount) dot.classList.add('filled-a');
+            else if (idx < total) dot.classList.add('filled-b');
+            frame.appendChild(dot);
+            idx++;
+          }
+          container.appendChild(frame);
+        }
+      } else if (q.helperType === 'min') {
+        const frames = q.a > 10 ? 2 : 1;
+        const left = q.a - q.b;
+        let idx = 0;
+
+        for (let f = 0; f < frames; f++) {
+          const frame = document.createElement('div');
+          frame.className = 'ten-frame';
+          for (let c = 0; c < 10; c++) {
+            const dot = document.createElement('div');
+            dot.className = 'block-dot';
+            if (idx < left) dot.classList.add('filled-a');
+            else if (idx < q.a) dot.classList.add('crossed');
+            frame.appendChild(dot);
+            idx++;
+          }
+          container.appendChild(frame);
+        }
+      } else if (q.helperType === 'groups') {
+        for (let g = 0; g < q.groups; g++) {
+          const pill = document.createElement('div');
+          pill.className = 'group-pill';
+          for (let i = 0; i < q.perGroup; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'block-dot filled-a';
+            dot.style.width = '14px';
+            dot.style.height = '14px';
+            pill.appendChild(dot);
+          }
+          container.appendChild(pill);
+        }
+      } else if (q.helperType === 'tens') {
+        const tensA = q.a / 10;
+        const tensB = q.b / 10;
+        const count = q.op === '+' ? tensA + tensB : tensA;
+        for (let t = 0; t < count; t++) {
+          const bar = document.createElement('div');
+          bar.style.padding = '6px 9px';
+          bar.style.borderRadius = '8px';
+          bar.style.fontWeight = '800';
+          bar.style.fontSize = '0.88rem';
+          bar.style.color = '#FFFFFF';
+          if (q.op === '+') {
+            bar.style.background = t < tensA ? 'var(--sky)' : 'var(--ochre)';
+          } else {
+            bar.style.background = t < tensA - tensB ? 'var(--sky)' : '#CBD5E0';
+          }
+          bar.textContent = '10';
+          container.appendChild(bar);
+        }
+      }
+    }
+
+    function loadNextQuestion() {
+      isLocked = false;
+      mistakesOnCurrent = 0;
+      currentQuestion = generateQuestion(currentCategory);
+
+      updateStarProgress();
+      document.getElementById('questionSublabel').textContent = currentQuestion.sublabel;
+      document.getElementById('questionText').textContent = currentQuestion.text;
+      document.getElementById('visualHelperArea').classList.remove('visible');
+      buildVisualHelper(currentQuestion);
+
+      const startLine = MESSAGES.start[randInt(0, MESSAGES.start.length - 1)];
+      document.getElementById('buddySpeech').textContent = startLine;
+
+      const choices = generateSmartChoices(currentQuestion.answer);
+      const grid = document.getElementById('answersGrid');
+      grid.innerHTML = '';
+
+      choices.forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.textContent = num;
+        btn.addEventListener('click', () => handleAnswerChoice(btn, num));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleAnswerChoice(btn, value) {
+      if (isLocked || btn.disabled) return;
+
+      if (value === currentQuestion.answer) {
+        isLocked = true;
+        btn.classList.add('gentle-correct');
+        audio.success();
+
+        roundStars++;
+        state.totalStars++;
+        saveState();
+        updateHeaderAndBuddy();
+        updateStarProgress();
+
+        const okMsg = MESSAGES.correct[randInt(0, MESSAGES.correct.length - 1)];
+        document.getElementById('buddySpeech').textContent = okMsg;
+
+        setTimeout(() => {
+          if (roundStars >= 5) {
+            grantGiftAfterRound();
+          } else {
+            loadNextQuestion();
+          }
+        }, 880);
+      } else {
+        // Faalangst-vrij foutje: subtiel zacht-amber, zacht houten tikje en direct hulpblokjes open!
+        mistakesOnCurrent++;
+        btn.disabled = true;
+        btn.classList.add('gentle-wrong');
+        audio.gentleWoodTap();
+
+        const tryMsg = MESSAGES.wrong[randInt(0, MESSAGES.wrong.length - 1)];
+        document.getElementById('buddySpeech').textContent = tryMsg;
+        document.getElementById('visualHelperArea').classList.add('visible');
+      }
+    }
+
+    /* ==========================================================================
+       7. CADEAUTJE LOGICA (50 VRIENDJES + ZILVER/GOUD/REGENBOOG + HOEDJES)
+       ========================================================================== */
+    function grantGiftAfterRound() {
+      audio.rewardChord();
+
+      const allIds = FRIENDS.map(f => f.id);
+      const lockedIds = allIds.filter(id => !state.unlocked[id]);
+      const upgradeableIds = allIds.filter(id => state.unlocked[id] && state.unlocked[id].tier < 4);
+
+      // Ontgrendel ook af en toe een nieuw hoedje
+      const lockedHats = HATS.filter(h => !state.unlockedHats.includes(h.id));
+      let newHatEarned = null;
+      if (lockedHats.length > 0 && Math.random() < 0.45) {
+        newHatEarned = lockedHats[randInt(0, lockedHats.length - 1)];
+        state.unlockedHats.push(newHatEarned.id);
+      }
+
+      let targetFriend;
+      let badgeText = '🎉 5 sterren verzameld!';
+      let titleText = '';
+      let bioText = '';
+
+      if (lockedIds.length > 0) {
+        // Nieuw vriendje vrijspelen (meestal op volgorde, soms een verrassing uit een andere wereld)
+        const pickIndex = Math.random() < 0.75 ? 0 : randInt(0, lockedIds.length - 1);
+        const chosenId = lockedIds[pickIndex];
+        targetFriend = FRIENDS.find(f => f.id === chosenId);
+
+        // Kleine kans dat een nieuw vriendje direct als Zilver of met een hoedje binnenkomt!
+        const startTier = Math.random() < 0.15 ? 2 : 1;
+        const assignedHat = newHatEarned
+          ? newHatEarned.id
+          : state.unlockedHats[randInt(0, state.unlockedHats.length - 1)];
+
+        state.unlocked[chosenId] = { tier: startTier, hat: assignedHat };
+        state.activeBuddyId = chosenId;
+
+        badgeText = startTier === 2
+          ? `🥈 Zilveren verrassing! (${Object.keys(state.unlocked).length}/50)`
+          : `🎁 Nieuw vriendje (${Object.keys(state.unlocked).length}/50)`;
+        titleText = targetFriend.name;
+        bioText = `${targetFriend.bio}${newHatEarned ? ` En je vond ook: ${newHatEarned.icon} ${newHatEarned.name}!` : ''}`;
+      } else if (upgradeableIds.length > 0) {
+        // Alle 50 binnen (of evolutie): upgrade naar Zilver (2) -> Goud (3) -> Regenboog (4)
+        const chosenId = upgradeableIds[randInt(0, upgradeableIds.length - 1)];
+        targetFriend = FRIENDS.find(f => f.id === chosenId);
+        const entry = state.unlocked[chosenId];
+        entry.tier = Math.min(4, entry.tier + 1);
+        if (newHatEarned) entry.hat = newHatEarned.id;
+        state.activeBuddyId = chosenId;
+
+        const tierInfo = TIER_NAMES[entry.tier];
+        badgeText = `${tierInfo.badge} Evolutie naar ${tierInfo.label}!`;
+        titleText = `${tierInfo.label} ${targetFriend.name}!`;
+        bioText = `${targetFriend.name} is gegroeid naar ${tierInfo.label}! ${newHatEarned ? `Nieuw hoedje: ${newHatEarned.icon} ${newHatEarned.name}!` : targetFriend.bio}`;
+      } else {
+        // Alles op maximaal Regenboog niveau: blijft feestelijke sterren + hoedjes wisselen geven
+        targetFriend = FRIENDS.find(f => f.id === state.activeBuddyId) || FRIENDS[0];
+        if (newHatEarned) state.unlocked[targetFriend.id].hat = newHatEarned.id;
+        badgeText = `🌈 Regenboog Kampioen • ${state.totalStars} ⭐`;
+        titleText = `${targetFriend.name} is supertrots!`;
+        bioText = newHatEarned
+          ? `Je hebt een nieuw hoedje gevonden: ${newHatEarned.icon} ${newHatEarned.name}!`
+          : `Al jouw 50 vriendjes stralen in Regenboog-kleuren!`;
+      }
+
+      saveState();
+      updateHeaderAndBuddy();
+
+      document.getElementById('rewardBadgeText').textContent = badgeText;
+      document.getElementById('rewardTitle').textContent = titleText;
+      document.getElementById('rewardAvatarStage').innerHTML = renderBuddyAvatarHTML(targetFriend.id, 'size-lg');
+      document.getElementById('rewardBioText').textContent = bioText;
+
+      showScreen('reward');
+    }
+
+    /* ==========================================================================
+       8. VERZAMELBOEK RENDERING (5 TABBLADEN VAN 10 VRIENDJES)
+       ========================================================================== */
+    function renderStickerBook() {
+      const unlockedCount = Object.keys(state.unlocked).length;
+      document.getElementById('bookUnlockedCount').textContent = unlockedCount;
+      document.getElementById('unlockedHatsCount').textContent = state.unlockedHats.length;
+
+      const activeFriend = FRIENDS.find(f => f.id === state.activeBuddyId) || FRIENDS[0];
+      const activeEntry = state.unlocked[activeFriend.id] || { tier: 1, hat: 'none' };
+      const currentHatObj = HATS.find(h => h.id === activeEntry.hat) || HATS[0];
+      document.getElementById('activeBuddyHatTitle').textContent =
+        `${activeFriend.name}: ${currentHatObj.icon || '🙂'} ${currentHatObj.name}`;
+
+      // Tabbladen
+      const tabsEl = document.getElementById('worldTabs');
+      tabsEl.innerHTML = '';
+      WORLDS.forEach(w => {
+        const worldFriends = FRIENDS.filter(f => f.world === w.id);
+        const worldUnlocked = worldFriends.filter(f => state.unlocked[f.id]).length;
+        const tab = document.createElement('button');
+        tab.className = `world-tab ${activeWorldTab === w.id ? 'active' : ''}`;
+        tab.textContent = `${w.label} (${worldUnlocked}/10)`;
+        tab.addEventListener('click', () => {
+          audio.tap();
+          activeWorldTab = w.id;
+          renderStickerBook();
+        });
+        tabsEl.appendChild(tab);
+      });
+
+      // Vriendjes in gekozen wereld
+      const grid = document.getElementById('stickerGrid');
+      grid.innerHTML = '';
+      const visibleFriends = FRIENDS.filter(f => f.world === activeWorldTab);
+
+      visibleFriends.forEach(friend => {
+        const entry = state.unlocked[friend.id];
+        const isUnlocked = Boolean(entry);
+        const isSelected = state.activeBuddyId === friend.id;
+
+        const card = document.createElement('div');
+        card.className = `sticker-item ${isUnlocked ? 'unlocked' : 'locked'} ${isSelected ? 'selected-buddy' : ''}`;
+
+        if (isUnlocked) {
+          const tierInfo = TIER_NAMES[entry.tier] || TIER_NAMES[1];
+          card.innerHTML = `
+            ${renderBuddyAvatarHTML(friend.id)}
+            <div class="sticker-name">${friend.name}</div>
+            <div class="sticker-tier-label">${tierInfo.badge} ${tierInfo.label} ${isSelected ? '• Actief' : ''}</div>
+            <div class="sticker-bio-mini">${friend.bio}</div>
+          `;
+          card.addEventListener('click', () => {
+            audio.tap();
+            state.activeBuddyId = friend.id;
+            saveState();
+            updateHeaderAndBuddy();
+            renderStickerBook();
+          });
+        } else {
+          card.innerHTML = `
+            <div class="buddy-avatar tier-1" style="background:#EAE5D9; color:#8C96A6; font-size:1.7rem;">❓</div>
+            <div class="sticker-name">Vriendje #${friend.id}</div>
+            <div class="sticker-tier-label">5 sterren voor cadeautje</div>
+          `;
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       9. KNOPPEN & BEVEILIGDE OUDER-RESET (3 SEC INGEDRUKT HOUDEN)
+       ========================================================================== */
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      audio.tap();
+      showScreen('home');
+    });
+
+    document.getElementById('toggleHelperBtn').addEventListener('click', () => {
+      audio.tap();
+      document.getElementById('visualHelperArea').classList.toggle('visible');
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateHeaderAndBuddy();
+      if (state.soundEnabled) audio.tap();
+    });
+
+    document.getElementById('stickerBookBtn').addEventListener('click', () => {
+      audio.tap();
+      renderStickerBook();
+      showScreen('stickers');
+    });
+
+    document.getElementById('homeBuddyCard').addEventListener('click', () => {
+      audio.tap();
+      renderStickerBook();
+      showScreen('stickers');
+    });
+
+    document.getElementById('closeStickersBtn').addEventListener('click', () => {
+      audio.tap();
+      showScreen('home');
+    });
+
+    document.getElementById('nextRoundBtn').addEventListener('click', () => {
+      audio.tap();
+      startRound(currentCategory);
+    });
+
+    document.getElementById('rewardToHomeBtn').addEventListener('click', () => {
+      audio.tap();
+      showScreen('home');
+    });
+
+    // Hoedje wisselen voor het huidige maatje
+    document.getElementById('cycleHatBtn').addEventListener('click', () => {
+      audio.tap();
+      const entry = state.unlocked[state.activeBuddyId];
+      if (!entry) return;
+      const idx = state.unlockedHats.indexOf(entry.hat);
+      const nextIdx = (idx + 1) % state.unlockedHats.length;
+      entry.hat = state.unlockedHats[nextIdx];
+      saveState();
+      updateHeaderAndBuddy();
+      renderStickerBook();
+    });
+
+    // Ouder-reset: 3 seconden ingedrukt houden (werkt met muis én touch op iPad/telefoon)
+    const holdResetBtn = document.getElementById('holdResetBtn');
+    const holdResetProgress = document.getElementById('holdResetProgress');
+    const holdResetLabel = document.getElementById('holdResetLabel');
+    let holdTimer = null;
+    let holdAnimFrame = null;
+    let holdStartTime = 0;
+    const HOLD_DURATION = 3000;
+
+    function startHoldReset(e) {
+      e.preventDefault();
+      holdStartTime = performance.now();
+      holdResetLabel.textContent = 'Blijf vasthouden om te resetten...';
+
+      function updateBar(now) {
+        const elapsed = now - holdStartTime;
+        const pct = Math.min(100, (elapsed / HOLD_DURATION) * 100);
+        holdResetProgress.style.width = `${pct}%`;
+        if (elapsed < HOLD_DURATION) {
+          holdAnimFrame = requestAnimationFrame(updateBar);
+        }
+      }
+      holdAnimFrame = requestAnimationFrame(updateBar);
+
+      holdTimer = setTimeout(() => {
+        state = createInitialState();
+        saveState();
+        updateHeaderAndBuddy();
+        renderStickerBook();
+        holdResetProgress.style.width = '0%';
+        holdResetLabel.textContent = '✅ Voortgang is gereset!';
+        setTimeout(() => {
+          holdResetLabel.textContent = '🔒 Ouders: houd 3 sec ingedrukt om opnieuw te beginnen';
+        }, 2000);
+      }, HOLD_DURATION);
+    }
+
+    function cancelHoldReset() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+      if (holdAnimFrame) {
+        cancelAnimationFrame(holdAnimFrame);
+        holdAnimFrame = null;
+      }
+      holdResetProgress.style.width = '0%';
+      holdResetLabel.textContent = '🔒 Ouders: houd 3 sec ingedrukt om opnieuw te beginnen';
+    }
+
+    holdResetBtn.addEventListener('mousedown', startHoldReset);
+    holdResetBtn.addEventListener('touchstart', startHoldReset, { passive: false });
+    holdResetBtn.addEventListener('mouseup', cancelHoldReset);
+    holdResetBtn.addEventListener('mouseleave', cancelHoldReset);
+    holdResetBtn.addEventListener('touchend', cancelHoldReset);
+    holdResetBtn.addEventListener('touchcancel', cancelHoldReset);
+
+    // Start de app
+    renderCategories();
+    updateHeaderAndBuddy();
+  </script>
 </body>
 </html>
